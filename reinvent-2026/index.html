@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>re:Invent 2026 まとめ 第1弾 — キーノート1までの主要発表13件</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --bg-soft:#f6f5f2; --bg-card:#ffffff; --ink:#16191d; --ink-2:#4a5058; --ink-3:#7a818c;
+    --line:#e6e2da; --orange:#e67a00; --orange-soft:#fff3e2; --navy:#131a22;
+    --green:#0f7a4d; --green-soft:#e6f4ec; --amber:#9a6a00; --amber-soft:#fef3c7; --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#121417; --bg-soft:#1a1d21; --bg-card:#1c1f24; --ink:#f2f0eb; --ink-2:#c8cdd4; --ink-3:#9aa1ad; --line:#2e3238; --orange:#ff9a2e; --orange-soft:#2d2113; --green-soft:#14291f; --amber-soft:#2a2410; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:"Noto Sans JP",system-ui,-apple-system,sans-serif; line-height:1.75; font-size:16px; -webkit-font-smoothing:antialiased}
+  button,[role="button"],summary{ min-height:44px; }
+  a{color:var(--orange); text-underline-offset:3px}
+  .wrap{max-width:880px; margin:0 auto; padding:0 20px 80px}
+  .view{display:none}
+  .view.active{display:block}
+  /* HERO */
+  .hero{padding:36px 0 8px}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:18px}
+  .pill{font-size:12px; font-weight:700; letter-spacing:.06em; padding:6px 11px; border-radius:999px; border:1px solid var(--line); color:var(--ink-2); background:var(--bg-soft)}
+  .pill.orange{background:var(--orange-soft); color:var(--orange); border-color:transparent}
+  h1{font-size:clamp(28px,5.2vw,42px); line-height:1.25; font-weight:900; letter-spacing:-.02em; margin:0 0 14px}
+  h1 .thin{font-weight:500; color:var(--ink-2); font-size:.62em; display:block; margin-top:8px; letter-spacing:0; line-height:1.5}
+  .lead{color:var(--ink-2); font-size:16.5px; margin:0 0 8px; max-width:44em}
+  .hero-note{font-size:13px; color:var(--ink-3); border-top:1px solid var(--line); padding-top:14px; margin-top:20px}
+  /* TOC */
+  .toc{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); margin:24px -20px 0; padding:10px 20px}
+  .toc-inner{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; max-width:880px; margin:0 auto}
+  .toc-inner::-webkit-scrollbar{display:none}
+  .toc a{white-space:nowrap; font-size:13px; font-weight:700; color:var(--ink-2); text-decoration:none; padding:9px 12px; border-radius:999px}
+  .toc a:hover{background:var(--bg-soft); color:var(--ink)}
+  /* CONCLUSION */
+  .conclusion{background:var(--navy); color:#eef1f4; border-radius:18px; padding:28px 26px 22px; margin-top:28px}
+  @media (prefers-color-scheme: dark){ .conclusion{background:#0b0f14; border:1px solid #2a3340} }
+  .conclusion h2{color:#fff; margin:0 0 6px; font-size:13px; letter-spacing:.14em; font-weight:700}
+  .conclusion .sub{color:#aeb9c4; font-size:13.5px; margin:0 0 18px}
+  .concl-list{display:grid; gap:14px}
+  .concl-item{display:flex; gap:16px; align-items:flex-start; background:rgba(255,255,255,.06); border-radius:12px; padding:16px}
+  .concl-num{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:22px; color:#ff9900; line-height:1; padding-top:2px; flex-shrink:0}
+  .concl-item strong{display:block; color:#fff; font-size:17px; line-height:1.45; margin-bottom:4px}
+  .concl-item p{margin:0; color:#c3ccd4; font-size:14px; line-height:1.65}
+  /* SECTIONS */
+  section{padding-top:52px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:6px}
+  .sec-no{font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:600; color:var(--orange); letter-spacing:.08em}
+  h2.sec-title{font-size:24px; font-weight:900; letter-spacing:-.01em; margin:0; line-height:1.35}
+  .sec-lead{color:var(--ink-2); margin:8px 0 20px; max-width:44em}
+  h3{font-size:17px; font-weight:800; margin:26px 0 8px}
+  p{margin:0 0 12px}
+  .muted{color:var(--ink-2); font-size:14.5px}
+  /* Overview map (index) */
+  .map-layer{margin:18px 0 6px}
+  .map-layer .layer-tag{font-size:11px; font-weight:800; letter-spacing:.1em; color:var(--ink-3); margin-bottom:8px}
+  .core-map{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:0 0 4px}
+  @media(max-width:560px){ .core-map{grid-template-columns:1fr} }
+  .core-cell{border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:var(--bg-card); text-align:left; font:inherit; cursor:pointer; width:100%}
+  .core-cell b{font-size:14.5px; display:block}
+  .core-cell span{font-size:12.5px; color:var(--ink-2); display:block; line-height:1.55}
+  .core-cell .tag-new{font-size:11px; font-weight:800; color:var(--orange); letter-spacing:.06em}
+  .core-cell[aria-pressed="true"]{border-color:var(--orange); background:var(--orange-soft)}
+  .core-detail{border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--bg-soft); font-size:14.5px; margin-top:10px}
+  .core-detail b{color:var(--ink)}
+  .core-detail p{margin:4px 0 0; color:var(--ink-2); font-size:14px}
+  /* INDEX CARDS */
+  .idx-grid{display:grid; gap:14px; margin-top:18px}
+  .idx-card{display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:16px; padding:22px; background:var(--bg-card)}
+  .idx-card:hover{border-color:var(--orange)}
+  .idx-top{display:flex; justify-content:space-between; gap:12px; align-items:flex-start; flex-wrap:wrap; margin-bottom:8px}
+  .idx-no{font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600; color:var(--orange); letter-spacing:.08em}
+  .idx-card h3{font-size:19px; margin:2px 0 6px; line-height:1.45}
+  .idx-card .one{font-size:15px; color:var(--ink-2); margin:0 0 12px; line-height:1.7}
+  .idx-meta{display:flex; flex-wrap:wrap; gap:8px 14px; font-size:13px; color:var(--ink-2); border-top:1px dashed var(--line); padding-top:12px}
+  .idx-meta .svc{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink)}
+  .idx-meta .go{margin-left:auto; font-weight:800; color:var(--orange)}
+  .badge{font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:999px; white-space:nowrap}
+  .badge.ga{background:var(--green-soft); color:var(--green)}
+  .badge.pv{background:var(--amber-soft); color:var(--amber)}
+  .badge.new{background:var(--orange-soft); color:var(--orange)}
+  /* DETAIL PAGE */
+  .backlink{display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:700; text-decoration:none; padding:10px 4px; min-height:44px}
+  .detail-hero{padding-top:10px}
+  .detail-hero h1{font-size:clamp(26px,4.8vw,36px)}
+  .svc-name{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--ink-3); margin:0 0 10px}
+  .summary-box{background:var(--navy); color:#eef1f4; border-radius:16px; padding:22px 24px; margin:22px 0}
+  @media (prefers-color-scheme: dark){ .summary-box{background:#0b0f14; border:1px solid #2a3340} }
+  .summary-box h2{color:#fff; font-size:13px; letter-spacing:.14em; margin:0 0 12px}
+  .summary-box ol{margin:0; padding-left:22px; color:#e6ebef}
+  .summary-box li{margin-bottom:8px; font-size:15.5px; line-height:1.65}
+  .summary-box li:last-child{margin-bottom:0}
+  .summary-box li b{color:#fff}
+  .example-box{border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--orange-soft); margin:16px 0}
+  .example-box .k{font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--orange); display:block; margin-bottom:4px}
+  .example-box p{font-size:14.5px; margin:0; color:var(--ink)}
+  .example-box code{font-family:"IBM Plex Mono",monospace; font-size:13px; background:var(--bg-card); padding:2px 6px; border-radius:6px}
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0}
+  @media(max-width:560px){ .two-col{grid-template-columns:1fr} }
+  .mini-cell{background:var(--bg-soft); border-radius:10px; padding:14px 16px}
+  .mini-cell .k{font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--ink-3); display:block; margin-bottom:4px}
+  .mini-cell p{font-size:14px; margin:0; color:var(--ink-2); line-height:1.65}
+  .mini-cell ul{margin:0; padding-left:18px; font-size:14px; color:var(--ink-2)}
+  .mini-cell li{margin-bottom:4px}
+  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:14px 0}
+  @media(max-width:560px){ .stat-row{grid-template-columns:1fr} }
+  .stat-cell{background:var(--bg-soft); border-radius:10px; padding:16px; text-align:center}
+  .stat-cell .num{font-family:"IBM Plex Mono",monospace; font-size:24px; font-weight:600; color:var(--orange); display:block; line-height:1.2}
+  .stat-cell .lbl{font-size:12.5px; color:var(--ink-2); display:block; margin-top:4px; line-height:1.5}
+  .status-box{border:1px solid var(--line); border-radius:14px; padding:18px; background:var(--bg-card); margin:16px 0}
+  .status-box h3{margin-top:0}
+  .status-box ul{margin:0; padding-left:20px; font-size:14.5px; color:var(--ink-2)}
+  .status-box li{margin-bottom:5px}
+  .prevnext{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:36px}
+  @media(max-width:560px){ .prevnext{grid-template-columns:1fr} }
+  .pn-card{display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--bg-card); min-height:56px}
+  .pn-card:hover{border-color:var(--orange)}
+  .pn-card .dir{font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--ink-3); display:block}
+  .pn-card b{font-size:14.5px; line-height:1.5; display:block; margin-top:2px}
+  .pn-card.next{text-align:right}
+  /* animation */
+  .anim-box{border:1px solid var(--line); border-radius:var(--radius); padding:20px; background:var(--bg-soft); margin:16px 0}
+  .anim-box h3{margin-top:0}
+  .anim-steps{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+  .anim-step{flex:1; min-width:120px; text-align:center; padding:12px 8px; border-radius:10px; background:var(--bg-card); border:1px solid var(--line); opacity:.45; transition:opacity .4s, border-color .4s}
+  .anim-step.active{opacity:1; border-color:var(--orange)}
+  .anim-step .n{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--orange); font-weight:600}
+  .anim-step b{display:block; font-size:13.5px; margin-top:2px}
+  .anim-step span{font-size:12px; color:var(--ink-2); display:block; line-height:1.5}
+  .anim-caption{font-size:14px; margin:0; min-height:3.2em}
+  .anim-controls{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
+  .btn{appearance:none; border:1px solid var(--line); background:var(--bg-card); color:var(--ink); font:inherit; font-size:13.5px; font-weight:700; padding:10px 16px; border-radius:999px; cursor:pointer; min-height:44px}
+  .btn.primary{background:var(--navy); color:#fff; border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .btn.primary{background:#fff; color:#111; border-color:#fff} }
+  /* shift */
+  .shift{display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:stretch; margin:20px 0}
+  @media(max-width:560px){ .shift{grid-template-columns:1fr} .shift-arrow{transform:rotate(90deg); justify-self:center} }
+  .shift-box{border:1px solid var(--line); border-radius:var(--radius); padding:18px; background:var(--bg-card)}
+  .shift-box.now{background:var(--bg-soft)}
+  .shift-box .tag{font-size:11px; font-weight:800; letter-spacing:.1em; color:var(--ink-3)}
+  .shift-box strong{display:block; font-size:18px; margin:6px 0 6px}
+  .shift-box p{font-size:14px; color:var(--ink-2); margin:0}
+  .shift-arrow{align-self:center; font-size:22px; color:var(--orange); font-weight:900}
+  /* personas */
+  .personas{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  @media(max-width:640px){ .personas{grid-template-columns:1fr} }
+  .persona{border:1px solid var(--line); border-radius:14px; padding:18px; background:var(--bg-card)}
+  .persona h4{margin:0 0 8px; font-size:15.5px}
+  .persona p{font-size:13.5px; color:var(--ink-2); margin:0}
+  /* glossary */
+  .searchbox{width:100%; font:inherit; font-size:15px; padding:13px 16px; border-radius:12px; border:1px solid var(--line); background:var(--bg-card); color:var(--ink); min-height:48px; margin-bottom:14px}
+  .gloss{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media(max-width:560px){ .gloss{grid-template-columns:1fr} }
+  .term{border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:var(--bg-card)}
+  .term b{font-size:14.5px}
+  .term .en{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ink-3); display:block}
+  .term p{font-size:13.5px; color:var(--ink-2); margin:6px 0 0}
+  .empty-msg{display:none; color:var(--ink-2); font-size:14px; padding:12px 0}
+  /* links */
+  .linklist{display:grid; gap:10px}
+  .linkcard{display:flex; justify-content:space-between; gap:16px; align-items:center; border:1px solid var(--line); border-radius:12px; padding:16px 18px; text-decoration:none; color:var(--ink); background:var(--bg-card); min-height:56px}
+  .linkcard:hover{border-color:var(--orange)}
+  .linkcard b{font-size:15px; display:block}
+  .linkcard span{font-size:13px; color:var(--ink-2)}
+  .linkcard .arr{color:var(--orange); font-weight:900; flex-shrink:0}
+  footer{margin-top:56px; border-top:1px solid var(--line); padding-top:18px; font-size:12.5px; color:var(--ink-3); line-height:1.7}
+  .callout{border:1px dashed var(--line); border-radius:12px; padding:16px 18px; font-size:14px; color:var(--ink-2); margin-top:18px; background:var(--bg-soft)}
+  .callout b{color:var(--ink)}
+  .flowline{display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; margin:12px 0; color:var(--ink-2)}
+  .flowline .node{background:var(--bg-card); border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-weight:700; color:var(--ink); font-size:13px}
+  .flowline .arr2{color:var(--orange); font-weight:900}
+  .src{font-size:13px; color:var(--ink-3); margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= INDEX VIEW ================= -->
+<div class="view active" id="view-index">
+  <header class="hero">
+    <div class="hero-meta">
+      <span class="pill">AWS re:Invent 2026（現地 11/30〜12/4）</span>
+      <span class="pill orange">第1弾 ・ キーノート1まで ・ 13件</span>
+    </div>
+    <h1>re:Invent 2026 の主要発表を、<br>1つずつ読む<span class="thin">キーノート1（日本時間12月2日未明）までに発表された主要発表13件を、発表ごとに1ページに分けました</span></h1>
+    <p class="lead">今年のキーノート1の中心は、派手な新モデルよりも <strong>「AIエージェントを本番の仕事に任せるための土台」</strong>でした。ルールを守らせる、会社の文脈を理解させる、コストを管理する——その土台の上に、速くて安いモデルや新しいチップが載る構成です。下の目次から、気になる発表だけを開いて読めます。各ページは「概要3行 → 背景 → 仕組み → 誰が嬉しいか → 提供状況」の同じ型で書いてあります。</p>
+    <p class="hero-note">対象読者は、AWS初心者のエンジニアとビジネス部門の方です。事実はすべてAWS公式発表（About Amazon、AWS News Blog）に基づきます。公式発表に料金やリージョンの記載がないものは、各ページで「未発表」と明記しています。出典は各ページの末尾と、この索引の末尾にまとめています。</p>
+  </header>
+
+  <nav class="toc" aria-label="目次">
+    <div class="toc-inner">
+      <a href="#conclusion">まず結論</a><a href="#map">全体の見取り図</a><a href="#index-list">発表一覧（13件）</a><a href="#glossary">用語辞典</a><a href="#links">出典</a>
+    </div>
+  </nav>
+
+  <div class="conclusion" id="conclusion">
+    <h2>まず結論 — キーノート1編（3行）</h2>
+    <p class="sub">13件の発表は、バラバラではなく「エージェントを本番で使うための4つの土台＋その上の道具」として読むとつながります。</p>
+    <div class="concl-list">
+      <div class="concl-item"><div class="concl-num">01</div><div><strong>エージェントに「ルール」と「身分証」と「監査」が付いた</strong><p>Greenlight（数学的な証明で行動を縛る）、IAM for Agents（エージェントごとの身分証）、Assurance（監査対応の常時準備）、Continuum（自律セキュリティ）。「任せても大丈夫か」への回答が並びました。</p></div></div>
+      <div class="concl-item"><div class="concl-num">02</div><div><strong>エージェントが「会社の文脈」を持てるようになった</strong><p>AWS Context がデータのつながりと社内用語の意味を結んだ「コンテキストグラフ」を無料で自動作成。Bedrock Gateway とスマートルーティングで、モデル利用の予算管理とコスト削減（40〜50%減の早期結果）もセットになりました。</p></div></div>
+      <div class="concl-item"><div class="concl-num">03</div><div><strong>頭脳と計算力は「速く・安く」へ大きく前進</strong><p>新モデル Ergo は毎秒400トークン超を低価格で生成。Trainium3SR や Graviton5 など自社チップも進化し、Athena は DuckDB 搭載で最大2倍速に。仕事の現場では Quick と Kiro Crew がチーム作業を変えようとしています。</p></div></div>
+    </div>
+  </div>
+
+  <section id="map">
+    <div class="sec-head"><span class="sec-no">MAP</span><h2 class="sec-title">全体の見取り図 — 4つの土台と、その上の道具</h2></div>
+    <p class="sec-lead">キーノート1のテーマは「エージェントを本番で使うための土台」です。下の部品を押すと役割が分かります。<strong>下段が土台、上段がその上で働く道具</strong>です。</p>
+
+    <div class="map-layer">
+      <div class="layer-tag">▲ その上で働く道具 — 頭脳・データ・仕事の現場</div>
+      <div class="core-map">
+        <button class="core-cell" type="button" data-core="ergo" aria-pressed="false"><b>速くて安い頭脳 — Ergo</b><span>開発とエージェント作業向けの新モデル。毎秒400トークン超</span><span class="tag-new">→ 発表 02</span></button>
+        <button class="core-cell" type="button" data-core="duckdb" aria-pressed="false"><b>データの共通言語 — DuckDB</b><span>Athena が DuckDB を搭載。将来的に AWS 分析サービスの共通言語へ</span><span class="tag-new">→ 発表 07</span></button>
+        <button class="core-cell" type="button" data-core="work" aria-pressed="false"><b>仕事の現場 — Quick / Kiro Crew</b><span>文書・表計算・プレゼンの AI ツールと、チームで共有するエージェント</span><span class="tag-new">→ 発表 12・13</span></button>
+        <button class="core-cell" type="button" data-core="openai" aria-pressed="false"><b>外部連携 — AWS × OpenAI</b><span>OpenAI のサイバー専用モデルが Bedrock へ。共同の現場支援も開始</span><span class="tag-new">→ 発表 11</span></button>
+      </div>
+    </div>
+    <div class="map-layer">
+      <div class="layer-tag">■ 土台 — エージェントを本番で使うための4つ</div>
+      <div class="core-map">
+        <button class="core-cell" type="button" data-core="compute" aria-pressed="true"><b>① 計算力 — チップ</b><span>Trainium3SR / Trainium4、Graviton5、NVIDIA Vera Rubin。速さと安さの源泉</span><span class="tag-new">→ 発表 08・09</span></button>
+        <button class="core-cell" type="button" data-core="context" aria-pressed="false"><b>② 文脈 — AWS Context</b><span>データの場所・つながり・社内用語の意味を結ぶ「コンテキストグラフ」</span><span class="tag-new">→ 発表 03</span></button>
+        <button class="core-cell" type="button" data-core="trust" aria-pressed="false"><b>③ ルールと信頼</b><span>Greenlight、IAM for Agents、Assurance、Continuum。守らせて、証明して、見張る</span><span class="tag-new">→ 発表 01・04・05・10</span></button>
+        <button class="core-cell" type="button" data-core="cost" aria-pressed="false"><b>④ コスト管理 — Bedrock Gateway</b><span>会社全体のモデル利用を1か所で管理し、賢く振り分けて 40〜50% 削減</span><span class="tag-new">→ 発表 06</span></button>
+      </div>
+    </div>
+    <div class="core-detail" id="coreDetail"><b>① 計算力 — チップ（発表 08・09）</b><p>エージェントの応答速度とコストは、土台のチップで決まります。推論専用の Trainium3SR、次世代 Trainium4、CPU の Graviton5、NVIDIA の最新基盤まで、自社チップとパートナーの両輪で計算力を積み増しました。→ <a href="#/trainium">発表08</a>／<a href="#/graviton">発表09</a></p></div>
+  </section>
+
+  <section id="index-list">
+    <div class="sec-head"><span class="sec-no">INDEX</span><h2 class="sec-title">発表一覧 — 1発表＝1ページ（全13件）</h2></div>
+    <p class="sec-lead">並び順は見取り図の流れ（ルールと信頼 → 頭脳 → 文脈 → 監査 → コスト → データ → チップ → セキュリティ → 連携 → 仕事の現場）です。どれか1件だけ読んでも分かるように、各ページで完結させています。</p>
+    <div class="idx-grid">
+      <a class="idx-card" href="#/greenlight">
+        <div class="idx-top"><span class="idx-no">発表 01 / 13</span><span class="badge pv">プレビュー</span></div>
+        <h3>エージェントの行動を「数学の証明」で縛る仕組みが出た</h3>
+        <p class="one">ルールを自然な言葉で書くと、自動推論が矛盾や抜け穴までチェックし、違反する行動はエージェントの外側でブロックされる。</p>
+        <div class="idx-meta"><span>👥 エージェントを本番導入したい全チーム向け</span><span class="svc">AWS Greenlight</span><span class="go">この発表を読む →</span></div>
+      </a>
+      <a class="idx-card" href="#/ergo">
+        <div class="idx-top"><span class="idx-no">発表 02 / 13</span><span class="badge ga">正式リリース</span></div>
+        <h3>速くて安い、新しい「頭脳」Ergo が登場</h3>
+        <p class="one">開発とエージェント作業向けのオープンウェイトモデル。Bedrock で毎秒400トークン超、入力100万トークンあたり1ドル。</p>
+        <div class="idx-meta"><span>👥 開発者・エージェント構築チーム向け</span><span class="svc">Amazon Ergo</span><span class="go">この発表を読む →</span></div>
+      </a>
+      <a class="idx-card" href="#/context">
+        <div class="idx-top"><span class="idx-no">発表 03 / 13</span><span class="badge ga">正式リリース</span></div>
+        <h3>エージェントに「会社の仕事の地図」を渡せるようになった</h3>
+        <p class="one">データの場所・つながり・社内用語の意味を結んだコンテキストグラフを自動作成。グラフの作成と保存は無料。</p>
+        <div class="idx-meta"><span>👥 社内データを AI に使わせたい部門向け</span><span class="svc">AWS Context</span><span class="go">この発表を読む →</span></div>
+      </a>
+      <a class="idx-card" href="#/iam-agents">
+        <div class="idx-top"><span class="idx-no">発表 04 / 13</span><span class="badge pv">プレビュー</span></div>
+        <h3>エージェント1体ごとに「検証できる身分証」が付く</h3>
+        <p class="one">どのエージェントが何をしたかが CloudTrail にエージェント単位で残る。既存の IAM ロールとポリシーの上に載る新機能。</p>
+        <div class="idx-meta"><span>👥 情シス・セキュリティ担当向け</span><span class="svc">AWS IAM for Agents</span><span class="go">この発表を読む →</span></div>
+      </a>
+      <a class="idx-card" href="#/assurance">
+        <div class="idx-top"><span class="idx-no">発表 05 / 13</span><span class="badge ga">正式リリース</span></div>
+        <h3>監査対応が「いつも準備できている状態」になる</h3>
+        <p class="one">AWS 環境を継続的にスキャンして証拠を集め、規制の枠組みにひも付ける。監査の質問が来たときに答えが用意されている状態へ。</p>
+        <div class="idx-meta"><span>👥 コンプライアンス・監査対応チーム向け</span><span class="svc">AWS Assurance</span><span class="go">この発表を読む →</span></div>
+      </a>
+      <a class="idx-card" href="#/gateway">
+        <div class="idx-top"><span class="idx-no">発表 06 / 13</span><span class="badge pv">ゲーテッド・プレビュー</span></div>
+        <h3>モデル利用の「財布」と「賢い振り分け」が Bedrock に付いた</h3>
+        <p class="one">ユーザーやグループごとに予算上限を設定でき、難しい仕事だけ高性能モデルへ自動で振り分けてコストを40〜50%削減。</p>
+        <div class="idx-meta"><span>👥 AI のコスト管理に悩む管理者・開発者向け</span><span class="svc">Amazon Bedrock Gateway / スマートルーティング</span><span class="go">この発表を読む →</span></div>
+      </a>
+      <a class="idx-card" href="#/athena-duckdb">
+        <div class="idx-top"><span class="idx-no">発表 07 / 13</span><span class="badge pv">プレビュー</span></div>
+        <h3>Athena が DuckDB を載せて、最大2倍速・半額に</h3>
+        <p class="one">人気のオープンソース分析エンジン DuckDB を Athena が搭載。大きなクエリではコスト最大50%減。分析の共通言語になる方向も示された。</p>
+        <div class="idx-meta"><span>👥 データ分析・データ基盤チーム向け</span><span class="svc">Amazon Athena（DuckDB版）</span><span class="go">この発表を読む →</span></div>
+      </a>
+      <a class="idx-card" href="#/trainium">
+        <div class="idx-top"><span class="idx-no">発表 08 / 13</span><span class="badge pv">限定プレビュー</span></div>
+        <h3>推論専用チップ Trainium3SR と、次世代 Trainium4 の予告</h3>
+        <p class="one">読み込みと回答生成で役割を分けた推論専用システムで Ergo が毎秒2,200トークンに。Trainium4 は演算能力10倍の見込み。</p>
+        <div class="idx-meta"><span>👥 AI インフラ・コスト最適化担当向け</span><span class="svc">AWS Trainium3SR / Trainium4</span><span class="go">この発表を読む →</span></div>
+      </a>
+      <a class="idx-card" href="#/graviton">
+        <div class="idx-top"><span class="idx-no">発表 09 / 13</span><span class="badge new">新規提供</span></div>
+        <h3>Graviton5 登場、NVIDIA 最新基盤の EC2 も正式リリース</h3>
+        <p class="one">Graviton5 ベースの EC2 が6種類。Nitro v7 は帯域4倍。NVIDIA Vera Rubin 基盤の P7-Rubin が GA になった。</p>
+        <div class="idx-meta"><span>👥 インフラ・基盤エンジニア向け</span><span class="svc">Amazon EC2（Graviton5 / Nitro v7 / Vera Rubin）</span><span class="go">この発表を読む →</span></div>
+      </a>
+      <a class="idx-card" href="#/continuum">
+        <div class="idx-top"><span class="idx-no">発表 10 / 13</span><span class="badge pv">プレビュー</span></div>
+        <h3>自律型セキュリティ Continuum が3方向に拡張</h3>
+        <p class="one">悪意あるパッケージの事前ブロック、本番への攻撃への自律対応、3クラウド横断のエージェント発見まで。機械の速度で守る範囲が広がった。</p>
+        <div class="idx-meta"><span>👥 セキュリティ運用チーム向け</span><span class="svc">AWS Continuum</span><span class="go">この発表を読む →</span></div>
+      </a>
+      <a class="idx-card" href="#/openai">
+        <div class="idx-top"><span class="idx-no">発表 11 / 13</span><span class="badge new">連携拡大</span></div>
+        <h3>AWS と OpenAI の連携が、セキュリティと現場支援まで拡大</h3>
+        <p class="one">OpenAI のサイバー専用モデルが Bedrock で使えるように。対象顧客へのクレジット提供や、両社のエンジニアが現場に入る共同支援も開始。</p>
+        <div class="idx-meta"><span>👥 セキュリティ部門・AI 活用推進部門向け</span><span class="svc">AWS × OpenAI</span><span class="go">この発表を読む →</span></div>
+      </a>
+      <a class="idx-card" href="#/quick">
+        <div class="idx-top"><span class="idx-no">発表 12 / 13</span><span class="badge pv">プレビュー予定</span></div>
+        <h3>Quick に文書・表計算・プレゼンの AI ツールが追加</h3>
+        <p class="one">人とエージェントが同じファイルで一緒に作業する Quick Docs / Sheets / Slides。7業界向けのカタログもプレビュー開始。</p>
+        <div class="idx-meta"><span>👥 ビジネス部門・業務効率化担当向け</span><span class="svc">AWS Quick</span><span class="go">この発表を読む →</span></div>
+      </a>
+      <a class="idx-card" href="#/kiro-crew">
+        <div class="idx-top"><span class="idx-no">発表 13 / 13</span><span class="badge new">新機能</span></div>
+        <h3>Kiro のエージェント作業を、チームで共有できるように</h3>
+        <p class="one">1人の開発者がエージェントに行った修正が、チーム全員のスキルになる「共有 Kiro Crew」。メモリやスケジュールもチームで共有。</p>
+        <div class="idx-meta"><span>👥 開発チーム・エンジニアリング管理者向け</span><span class="svc">Kiro — 共有 Kiro Crew</span><span class="go">この発表を読む →</span></div>
+      </a>
+    </div>
+    <div class="callout"><b>第2弾（12月4日朝）の予告：</b> この第1弾はキーノート1までの発表が対象です。ストレージ分野ではキーノート1までに大きな発表がなかったため、ストレージとデータベースの残りの話題は第2弾で扱います（データ分析からは発表07の Athena を本弾に収録しています）。第2弾では Werner Vogels キーノート（日本時間12月4日未明）の発表に加え、刷新版 AWS Amplify、Project C2（自動推論による並行性バグ検出）、Amazon Connect の Resolutions など、11月30日〜12月1日のその他の発表も取り上げます。</div>
+  </section>
+
+  <section id="glossary">
+    <div class="sec-head"><span class="sec-no">—</span><h2 class="sec-title">用語ミニ辞典</h2></div>
+    <p class="sec-lead">13ページを読むのに必要な分だけ。検索できます。各ページの中でも同じ言葉を使っています。</p>
+    <input class="searchbox" id="glossSearch" type="search" placeholder="用語を検索（例：自動推論、トークン、IAM）" aria-label="用語を検索" />
+    <div class="gloss" id="glossList">
+      <div class="term" data-k="エージェント agent 自律"><b>AIエージェント</b><span class="en">AI AGENT</span><p>目標を渡すと、手順を考えて道具を使い、作業を完了まで進めるAI。「答えるAI」の次の形で、今年の発表の中心テーマ。</p></div>
+      <div class="term" data-k="自動推論 automated reasoning 証明"><b>自動推論</b><span class="en">AUTOMATED REASONING</span><p>ルールを数学的に検証する技術。「このルール同士は矛盾しないか」「抜け穴はないか」を、試行ではなく証明で確かめる。Greenlight や Project C2 の核。</p></div>
+      <div class="term" data-k="コンテキストグラフ context graph 文脈"><b>コンテキストグラフ</b><span class="en">CONTEXT GRAPH</span><p>データの場所・つながり・言葉の意味を結んだ「会社の仕事の地図」。エージェントが正しく判断するための下敷きになる。</p></div>
+      <div class="term" data-k="オントロジー ontology 定義集"><b>オントロジー</b><span class="en">ONTOLOGY</span><p>社内で使う言葉や概念の「定義集」。「売上」に何が含まれるかなど、会社ごとの決まりごとを体系化したもの。</p></div>
+      <div class="term" data-k="iam 権限 身分 ロール ポリシー"><b>IAM</b><span class="en">IDENTITY AND ACCESS MANAGEMENT</span><p>AWS の認証・認可の仕組み。「誰が、何に、どこまでアクセスできるか」を管理する。ロールとポリシーが基本単位。</p></div>
+      <div class="term" data-k="トークン token 料金 文字"><b>トークン</b><span class="en">TOKEN</span><p>AI が文章を処理するときの単位。料金は「100万トークンあたりいくら」で表されることが多い。ざっくり単語や文字の塊。</p></div>
+      <div class="term" data-k="moe mixture of experts 専門家"><b>Mixture-of-Experts（MoE）</b><span class="en">MIXTURE OF EXPERTS</span><p>モデル内部を複数の「専門家」に分け、入力ごとに必要な部分だけを使う構造。全体は大きくても、1回あたりの計算を抑えられる。</p></div>
+      <div class="term" data-k="オープンウェイト open weights 重み 公開"><b>オープンウェイト</b><span class="en">OPEN WEIGHTS</span><p>学習済みモデルの中身（重み）が公開され、自前環境でも動かせるモデル。利用条件はライセンスによる。</p></div>
+      <div class="term" data-k="duckdb 分析 sql エンジン"><b>DuckDB</b><span class="en">DUCKDB</span><p>高速で軽量なオープンソースの分析用データベースエンジン。Athena や今後の AWS 分析サービスに組み込まれていく。</p></div>
+      <div class="term" data-k="prefill decode 読み込み 生成 kv キャッシュ"><b>prefill / decode</b><span class="en">PREFILL / DECODE</span><p>AI の応答生成の2段階。prefill は質問を読み込む段階、decode は答えを1トークンずつ生み出す段階。得意な処理が異なる。</p></div>
+      <div class="term" data-k="ga 正式リリース generally available"><b>GA（正式リリース）</b><span class="en">GENERALLY AVAILABLE</span><p>試用段階を終え、本番利用が想定された状態で提供されること。</p></div>
+      <div class="term" data-k="プレビュー preview 試用 ゲーテッド"><b>プレビュー／ゲーテッド・プレビュー</b><span class="en">PREVIEW / GATED PREVIEW</span><p>プレビューは正式リリース前の試用版。ゲーテッドは申し込みや承認が必要な限定公開の形。</p></div>
+      <div class="term" data-k="mcp サーバー 道具 接続"><b>MCPサーバー</b><span class="en">MODEL CONTEXT PROTOCOL SERVER</span><p>エージェントが外部の道具やデータにつなぐための共通規格（MCP）で公開された接続先。便利な一方、出所の確認がセキュリティ上重要になる。</p></div>
+      <div class="term" data-k="シャドーモード shadow 試運転"><b>シャドーモード</b><span class="en">SHADOW MODE</span><p>本番の通信を実際には切り替えず、裏側で新しい設定を試して結果だけを比べる試運転の方法。切り替え前の効果測定に使う。</p></div>
+      <div class="term" data-k="サプライチェーン supply chain パッケージ"><b>ソフトウェア・サプライチェーン</b><span class="en">SOFTWARE SUPPLY CHAIN</span><p>アプリが組み込む外部パッケージや部品の供給網。悪意ある部品が紛れ込むと、自社コードが無事でも攻撃の入り口になる。</p></div>
+    </div>
+    <p class="empty-msg" id="glossEmpty">該当する用語がありませんでした。別の言葉で試してみてください。</p>
+  </section>
+
+  <section id="links">
+    <div class="sec-head"><span class="sec-no">—</span><h2 class="sec-title">出典・もっと知りたい人へ</h2></div>
+    <p class="sec-lead">この特集の元データは、すべてAWS公式発表です。各記事ページの末尾にも、その記事の出典を載せています。</p>
+    <div class="linklist">
+      <a class="linkcard" href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" target="_blank" rel="noopener"><span><b>AWS News Blog：AWS builds for more ambitious agents</b><span>Ergo、IAM for Agents、Assurance、Graviton5 などキーノート1の中心発表をまとめた公式ブログ（英語）</span></span><span class="arr">→</span></a>
+      <a class="linkcard" href="https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents" target="_blank" rel="noopener"><span><b>About Amazon：AWS Greenlight</b><span>自動推論でエージェントの行動を縛る新サービスの公式発表（英語）</span></span><span class="arr">→</span></a>
+      <a class="linkcard" href="https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs" target="_blank" rel="noopener"><span><b>About Amazon：Bedrock Gateway とスマートルーティング</b><span>モデル利用の予算管理とコスト削減の公式発表（英語）</span></span><span class="arr">→</span></a>
+      <a class="linkcard" href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" target="_blank" rel="noopener"><span><b>About Amazon：Trainium3SR と自社チップ群</b><span>Trainium、Graviton5、Nitro v7、Vera Rubin の公式発表（英語）</span></span><span class="arr">→</span></a>
+    </div>
+  </section>
+
+  <footer>re:Invent 2026 まとめ 第1弾（キーノート1まで・全13件）。対象読者：AWS初心者のエンジニア／ビジネス部門。掲載内容はAWS公式発表（About Amazon、AWS News Blog）に基づき、2026年12月2日朝に確認しました。GA／プレビュー区分は発表時点のものです。現在の提供状況は公式の What's New でご確認ください。第2弾は12月4日朝に公開予定です。</footer>
+</div>
+
+<!-- ================= DETAIL 01 GREENLIGHT ================= -->
+<div class="view" id="view-greenlight">
+  <a class="backlink" href="#/">← 目次（発表一覧）に戻る</a>
+  <header class="detail-hero">
+    <div class="hero-meta"><span class="pill">発表 01 / 13</span><span class="badge pv">プレビュー</span><span class="pill orange">ルールと信頼の発表</span></div>
+    <p class="svc-name">AWS Greenlight</p>
+    <h1>エージェントの行動を「数学の証明」で縛る仕組みが出た</h1>
+    <p class="lead">AIエージェントに仕事を任せるときの不安は、「指示を守る保証がない」ことでした。Greenlight は、その歯止めを<strong>AIの気分ではなく数学的な証明</strong>で担保しようとする、初めてのサービスです。</p>
+  </header>
+
+  <div class="summary-box"><h2>概要 — 3行で</h2><ol>
+    <li><b>ルールは自然な言葉で書ける。</b>「200ドル超の返金は承認が必要」のような文を、Greenlight が決定論的な（毎回同じ判定になる）ルールに変換する。</li>
+    <li><b>ルール同士の矛盾や抜け穴も自動でチェックされる。</b>自動推論（数学的な証明の技術）で、ルールの正しさ自体を検証する。</li>
+    <li><b>強制はエージェントの外側で行われる。</b>エージェントはルールを見たり変えたりできず、違反する行動はブロックされる。</li>
+  </ol></div>
+
+  <section style="padding-top:28px">
+    <div class="sec-head"><span class="sec-no">背景</span><h2 class="sec-title">なぜ必要だったのか</h2></div>
+    <p>これまでの歯止めは、指示文（プロンプト）に「勝手な返金をしないで」と書く方法が中心でした。しかしAIは確率で文章を作る存在なので、「書いてあるから必ず守る」とは言い切れません。お金や個人情報を扱う業務では、この曖昧さが本番導入の壁になっていました。</p>
+    <p>Greenlight は発想が違います。ルールをAIへの「お願い」ではなく、<strong>数学的に正しいことが証明できる決まり</strong>として定義し、実行の可否はAIの外側の仕組みが判定します。昨年の AgentCore Policy が「実行直前にルールで止める」仕組みだったのに対し、Greenlight はさらに「ルール自体に矛盾や抜け穴がないことの証明」まで踏み込んだ発表です。</p>
+    <div class="shift">
+      <div class="shift-box now"><span class="tag">今まで</span><strong>お願い＋実行直前チェック</strong><p>指示文で頼み、道具を使う直前にルール判定。ただしルール同士の矛盾や抜け穴は、人が目で追うしかなかった。</p></div>
+      <div class="shift-arrow" aria-hidden="true">→</div>
+      <div class="shift-box"><span class="tag">これから</span><strong>証明されたルールで縛る</strong><p>自動推論がルールの矛盾・抜け穴を検証し、強制エンジンはエージェントの外側に置かれる。エージェント自身はルールを書き換えられない。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">仕組み</span><h2 class="sec-title">どうやって縛るのか</h2></div>
+    <div class="flowline"><span class="node">自然言語でルールを書く</span><span class="arr2">→</span><span class="node">自動推論で変換・検証</span><span class="arr2">→</span><span class="node">外側の強制エンジンが判定</span><span class="arr2">→</span><span class="node">違反はブロック</span></div>
+    <div class="anim-box" data-anim>
+      <h3>図解：ルールが効くまで（4ステップ）</h3>
+      <div class="anim-steps">
+        <div class="anim-step active" data-caption="担当者が普通の言葉でルールを書きます。例：「200ドルを超える返金には承認が必要」。専門的な記法は不要です。"><span class="n">STEP 1</span><b>ルールを書く</b><span>自然言語で定義</span></div>
+        <div class="anim-step" data-caption="Greenlight がルールを決定論的な形式に変換し、自動推論で「他のルールと矛盾しないか」「抜け穴はないか」を数学的にチェックします。"><span class="n">STEP 2</span><b>証明で検証</b><span>矛盾・抜け穴を自動検出</span></div>
+        <div class="anim-step" data-caption="エージェントが行動しようとすると、エージェントの外側（オープンソースの Strands Box サンドボックス上）にある強制エンジンがルールと照合します。エージェントはこの仕組みに触れられません。"><span class="n">STEP 3</span><b>外側で判定</b><span>エージェントは改変不可</span></div>
+        <div class="anim-step" data-caption="ルールに反する行動は実行前にブロックされます。運用が始まってからも、Greenlight はエージェントの行動を観察し、より良いルールを提案してくれます（採用は人の承認制）。"><span class="n">STEP 4</span><b>ブロック＋改善提案</b><span>観察してルールを育てる</span></div>
+      </div>
+      <p class="anim-caption">担当者が普通の言葉でルールを書きます。例：「200ドルを超える返金には承認が必要」。専門的な記法は不要です。</p>
+      <div class="anim-controls"><button class="btn primary anim-play" type="button">▶ 自動再生</button><button class="btn anim-next" type="button">次のステップ →</button></div>
+    </div>
+    <div class="example-box"><span class="k">導入のしかた</span><p>Kiro では <code>govern my agent</code>（私のエージェントを統制して）と頼むだけで始められます。Claude Code や Codex 向けのプラグインとしても利用でき、既存の開発環境からそのまま使える形が用意されています。</p></div>
+    <div class="two-col">
+      <div class="mini-cell"><span class="k">導入を検討している企業</span><p>Delta Air Lines、LoanLogics が導入検討中として紹介されました。Salesforce、ServiceNow、Datadog、Accenture などとの連携も発表されています。</p></div>
+      <div class="mini-cell"><span class="k">ポイント</span><p>「AIにAIを監視させる」のではなく「証明できるルールで縛る」のが肝です。監査の場面でも、ルールと判定根拠をそのまま説明できます。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">誰が嬉しいか</span><h2 class="sec-title">立場別に見ると</h2></div>
+    <div class="personas">
+      <div class="persona"><h4>🛡 情シス・セキュリティ</h4><p>「エージェントにどこまで許可したか」を、証明可能なルールとして稟議・監査に出せる。AI任せの歯止めから卒業できる。</p></div>
+      <div class="persona"><h4>💼 ビジネス部門</h4><p>金額上限や承認条件を自分たちの言葉で書ける。ルールの矛盾も機械が先に見つけてくれるので、運用しながら育てられる。</p></div>
+      <div class="persona"><h4>🌱 開発者</h4><p>Kiro や Claude Code からそのまま導入できる。自前で認可の仕組みを作り込まずに、本番レベルの統制が手に入る。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">提供状況</span><h2 class="sec-title">今すぐ使える？</h2></div>
+    <div class="status-box"><h3>🔬 プレビュー</h3><ul>
+      <li>提供形態：プレビュー（試用段階）</li>
+      <li>料金：未発表</li>
+      <li>対応リージョン：未発表</li>
+      <li>GA（正式リリース）時期：未発表</li>
+    </ul></div>
+    <p class="muted">見取り図での位置づけ：土台③「ルールと信頼」の中心的な発表です。発表04（IAM for Agents）の「身分証」、発表05（Assurance）の「監査準備」と組み合わせて読むと全体像が見えます。</p>
+    <p class="src">出典：<a href="https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents" target="_blank" rel="noopener">About Amazon「AWS Greenlight」（2026-12-01）</a></p>
+  </section>
+
+  <div class="prevnext">
+    <a class="pn-card" href="#/"><span class="dir">← 目次へ</span><b>発表一覧（13件）に戻る</b></a>
+    <a class="pn-card next" href="#/ergo"><span class="dir">次の発表 →</span><b>02 Ergo — 速くて安い新しい頭脳</b></a>
+  </div>
+  <footer>出典：About Amazon 公式発表（2026-12-01）に基づく。提供状況は発表時点のもの。</footer>
+</div>
+
+<!-- ================= DETAIL 02 ERGO ================= -->
+<div class="view" id="view-ergo">
+  <a class="backlink" href="#/">← 目次（発表一覧）に戻る</a>
+  <header class="detail-hero">
+    <div class="hero-meta"><span class="pill">発表 02 / 13</span><span class="badge ga">正式リリース</span><span class="pill orange">頭脳の発表</span></div>
+    <p class="svc-name">Amazon Ergo</p>
+    <h1>速くて安い、新しい「頭脳」Ergo が登場</h1>
+    <p class="lead">ソフトウェア開発とエージェント作業のために作られた、AWS の新しい推論モデルです。売りは<strong>圧倒的な速さと安さ</strong>。しかも中身（重み）が公開されるオープンウェイトで、誰でも無料で使えます。</p>
+  </header>
+
+  <div class="summary-box"><h2>概要 — 3行で</h2><ol>
+    <li><b>速い。</b>Amazon Bedrock 上で毎秒400トークン超を生成。Turbo モードでは毎秒最大2,200トークンに達する。</li>
+    <li><b>安い。</b>料金は入力100万トークンあたり1ドル、出力100万トークンあたり3ドル。</li>
+    <li><b>開かれている。</b>重みは Hugging Face で公開され、無料・商用利用可のライセンス。Bedrock ではプロンプトや出力を保存しない「データ保持ゼロ」。</li>
+  </ol></div>
+
+  <div class="stat-row">
+    <div class="stat-cell"><span class="num">400+/秒</span><span class="lbl">Bedrock での生成速度（トークン）</span></div>
+    <div class="stat-cell"><span class="num">$1 / $3</span><span class="lbl">入力 / 出力 100万トークンあたりの料金</span></div>
+    <div class="stat-cell"><span class="num">2,200/秒</span><span class="lbl">Turbo モードの最大生成速度（トークン）</span></div>
+  </div>
+
+  <section style="padding-top:28px">
+    <div class="sec-head"><span class="sec-no">背景</span><h2 class="sec-title">なぜ必要だったのか</h2></div>
+    <p>エージェントは、考えて→道具を使って→結果を見て→また考える、という往復を何度も繰り返します。1回の応答が遅い・高いモデルだと、往復の回数が増えるほど待ち時間と請求が膨らみます。「賢いけれど遅くて高い」モデルだけでは、エージェントを日常業務に広く使うのは難しい、というのが現場の悩みでした。</p>
+    <p>Ergo は「開発とエージェント作業」に用途を絞り、速度と価格を最優先に設計されたモデルです。米国のオープンウェイトモデルとして、7つのコーディングベンチマークすべてで1位を取ったと発表されています。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">仕組み</span><h2 class="sec-title">なぜ速くて安いのか</h2></div>
+    <div class="anim-box" data-anim>
+      <h3>図解：Ergo の速さの作り方（4ステップ）</h3>
+      <div class="anim-steps">
+        <div class="anim-step active" data-caption="Ergo は Mixture-of-Experts（専門家の寄せ集め）という構造です。全体のパラメータは約1.1兆と巨大ですが、常時全員が働くわけではありません。"><span class="n">STEP 1</span><b>巨大な全体</b><span>総パラメータ約1.1兆</span></div>
+        <div class="anim-step" data-caption="1トークンを処理するときに実際に使うのは約550億パラメータだけ。入力の内容に応じて、必要な「専門家」だけが動きます。"><span class="n">STEP 2</span><b>必要な分だけ使う</b><span>実使用は約550億</span></div>
+        <div class="anim-step" data-caption="使う計算が少ない分、応答が速く、料金も抑えられます。Bedrock 上で毎秒400トークン超という速度はこの設計の成果です。"><span class="n">STEP 3</span><b>速く・安く</b><span>400トークン超／秒</span></div>
+        <div class="anim-step" data-caption="さらに速い Turbo モードは、推論専用チップ Trainium3SR の上で動き、毎秒最大2,200トークン。応答速度が体験を決める用途向けです（発表08参照）。"><span class="n">STEP 4</span><b>Turbo モード</b><span>最大2,200トークン／秒</span></div>
+      </div>
+      <p class="anim-caption">Ergo は Mixture-of-Experts（専門家の寄せ集め）という構造です。全体のパラメータは約1.1兆と巨大ですが、常時全員が働くわけではありません。</p>
+      <div class="anim-controls"><button class="btn primary anim-play" type="button">▶ 自動再生</button><button class="btn anim-next" type="button">次のステップ →</button></div>
+    </div>
+    <div class="two-col">
+      <div class="mini-cell"><span class="k">実務での評価</span><p>AWS 社内の実務タスク評価では、競合の Kimi K3.1 Pro より50%速く、10%安かったとされています。Kiro ではすぐに利用可能で、SageMaker AI でのカスタマイズにも対応します。</p></div>
+      <div class="mini-cell"><span class="k">データの扱い</span><p>Bedrock 経由ではデータ保持ゼロ：プロンプトと出力を保存せず、学習にも使いません。重み自体を Hugging Face から入手して自前環境で動かすこともできます。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">誰が嬉しいか</span><h2 class="sec-title">立場別に見ると</h2></div>
+    <div class="personas">
+      <div class="persona"><h4>🌱 開発者</h4><p>Kiro でそのまま使える。コーディング支援の応答が速くなり、試行錯誤の回転が上がる。</p></div>
+      <div class="persona"><h4>💼 AI 活用の予算責任者</h4><p>入力$1／出力$3という価格は、エージェントを大人数・大量に動かすときの試算を大きく変える。</p></div>
+      <div class="persona"><h4>🏗 自前運用したいチーム</h4><p>オープンウェイトなので、自社環境への組み込みや SageMaker AI でのカスタマイズという選択肢がある。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">提供状況</span><h2 class="sec-title">今すぐ使える？</h2></div>
+    <div class="status-box"><h3>✅ 正式リリース（GA）</h3><ul>
+      <li>本体：GA。Amazon Bedrock で利用可能、Kiro でも利用可能</li>
+      <li>料金：入力100万トークンあたり $1、出力100万トークンあたり $3</li>
+      <li>Turbo モード：限定プレビュー（料金は後日発表）</li>
+      <li>重み：Hugging Face で公開（Amazon Ergo Open-Weights License、無料・商用利用可）</li>
+    </ul></div>
+    <p class="muted">見取り図での位置づけ：土台の上に載る「速くて安い頭脳」です。Turbo モードの速さは発表08（Trainium3SR）のチップとセットで成り立っています。</p>
+    <p class="src">出典：<a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">About Amazon「Amazon Ergo」（2026-12-01）</a>、<a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" target="_blank" rel="noopener">AWS News Blog「AWS builds for more ambitious agents」</a></p>
+  </section>
+
+  <div class="prevnext">
+    <a class="pn-card" href="#/greenlight"><span class="dir">← 前の発表</span><b>01 Greenlight — 証明で縛るルール</b></a>
+    <a class="pn-card next" href="#/context"><span class="dir">次の発表 →</span><b>03 AWS Context — 会社の仕事の地図</b></a>
+  </div>
+  <footer>出典：About Amazon、AWS News Blog 公式発表（2026-12-01）に基づく。提供状況は発表時点のもの。</footer>
+</div>
+
+<!-- ================= DETAIL 03 CONTEXT ================= -->
+<div class="view" id="view-context">
+  <a class="backlink" href="#/">← 目次（発表一覧）に戻る</a>
+  <header class="detail-hero">
+    <div class="hero-meta"><span class="pill">発表 03 / 13</span><span class="badge ga">正式リリース</span><span class="pill orange">文脈の発表</span></div>
+    <p class="svc-name">AWS Context</p>
+    <h1>エージェントに「会社の仕事の地図」を渡せるようになった</h1>
+    <p class="lead">AIが社内データについて間違える原因の多くは、賢さ不足ではなく<strong>「文脈の不足」</strong>です。データがどこにあり、どうつながり、社内の言葉が何を意味するか——その地図を自動で作るのが AWS Context です。</p>
+  </header>
+
+  <div class="summary-box"><h2>概要 — 3行で</h2><ol>
+    <li><b>「コンテキストグラフ」を自動で作る。</b>社内データの場所・つながり・言葉の意味を結んだ地図を、エージェントが参照できる形にする。</li>
+    <li><b>グラフの作成と保存は無料。</b>対象は Aurora、RDS、DynamoDB、Athena、Redshift、S3 Tables など AWS のデータベース・分析サービス。</li>
+    <li><b>権限と出典が担保される。</b>エージェントは既存の IAM 権限を引き継ぎ（見てよいデータだけ見る）、答えは出典までたどれる。</li>
+  </ol></div>
+
+  <section style="padding-top:28px">
+    <div class="sec-head"><span class="sec-no">背景</span><h2 class="sec-title">なぜ必要だったのか</h2></div>
+    <p>社内データについてAIに聞くと、もっともらしいけれど違う答えが返ることがあります。理由はシンプルで、AIは「売上」という列がどの表にあり、それが受注データとどう結びつき、自社では「売上」が税抜きか税込みかを知らないからです。人間の新入社員が先輩に聞きながら覚える「会社の地図」を、AIは持っていませんでした。</p>
+    <p>この地図を人手で作るのは大変な作業です。AWS Context は、AWS 上のデータベースや分析サービスを対象に、この地図（コンテキストグラフ）を自動生成します。効果は数字で示されています：銀行の BBVA では融資の債務不履行リスク判定の正答率が54%から89%に上がり、専門家の修正を反映すると97%に達しました。3M では主要な質問の正答率が2倍になったとされています。</p>
+    <div class="stat-row">
+      <div class="stat-cell"><span class="num">54%→89%</span><span class="lbl">BBVA のリスク判定の正答率（専門家修正で97%）</span></div>
+      <div class="stat-cell"><span class="num">2倍</span><span class="lbl">3M での主要な質問の正答率の伸び</span></div>
+      <div class="stat-cell"><span class="num">無料</span><span class="lbl">コンテキストグラフの作成と保存</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">仕組み</span><h2 class="sec-title">地図はどう作られ、どう使われるか</h2></div>
+    <div class="anim-box" data-anim>
+      <h3>図解：コンテキストグラフの働き（4ステップ）</h3>
+      <div class="anim-steps">
+        <div class="anim-step active" data-caption="まず、AWS 上のデータベースや分析サービス（Aurora、DynamoDB、Redshift、S3 Tables など）に、どんなデータがあるかを自動で発見します。"><span class="n">STEP 1</span><b>データを発見</b><span>対象サービスを自動走査</span></div>
+        <div class="anim-step" data-caption="表同士のつながりや、「売上」のような言葉が社内で何を意味するかを結び、コンテキストグラフとして整理します。作成と保存は無料です。"><span class="n">STEP 2</span><b>地図を作る</b><span>つながりと言葉の意味を結ぶ</span></div>
+        <div class="anim-step" data-caption="エージェントが質問に答えるとき、この地図を参照します。どのデータを見ればよいかが分かるため、的外れな検索や推測が減ります。"><span class="n">STEP 3</span><b>地図を見て答える</b><span>正しいデータへ案内</span></div>
+        <div class="anim-step" data-caption="アクセスは既存の IAM 権限の範囲内だけ。答えには出典が付き、どのデータから導いた答えかを人がたどって確認できます。"><span class="n">STEP 4</span><b>権限と出典を担保</b><span>見てよい範囲だけ・出典付き</span></div>
+      </div>
+      <p class="anim-caption">まず、AWS 上のデータベースや分析サービス（Aurora、DynamoDB、Redshift、S3 Tables など）に、どんなデータがあるかを自動で発見します。</p>
+      <div class="anim-controls"><button class="btn primary anim-play" type="button">▶ 自動再生</button><button class="btn anim-next" type="button">次のステップ →</button></div>
+    </div>
+    <div class="two-col">
+      <div class="mini-cell"><span class="k">プレビュー中の新機能</span><p>社内の定義集（オントロジー）の取り込み、Snowflake / Databricks のカタログ対応、メタデータとデータの来歴（リネージ）の自動発見がプレビューとして追加されました。</p></div>
+      <div class="mini-cell"><span class="k">今後の予定</span><p>コード（プログラム）への対応は2027年初頭に提供予定とされています。データだけでなく、業務ロジック側の文脈まで地図に含める方向です。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">誰が嬉しいか</span><h2 class="sec-title">立場別に見ると</h2></div>
+    <div class="personas">
+      <div class="persona"><h4>💼 ビジネス部門</h4><p>「AIに聞いても正確な数字が返ってこない」という不満への直接の回答。正答率の改善が導入事例で数字として示されている。</p></div>
+      <div class="persona"><h4>🗄 データ基盤チーム</h4><p>データカタログや用語集を人手で整備し続ける負担が減る。グラフの作成・保存が無料なのも始めやすい。</p></div>
+      <div class="persona"><h4>🛡 情シス・セキュリティ</h4><p>エージェントが IAM 権限を引き継ぐため、「AIだから特別に広い権限」を渡さずに済む。出典がたどれるので監査にも耐える。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">提供状況</span><h2 class="sec-title">今すぐ使える？</h2></div>
+    <div class="status-box"><h3>✅ 正式リリース（GA）</h3><ul>
+      <li>本体：GA。コンテキストグラフの作成と保存は無料</li>
+      <li>対象：Aurora、RDS、DynamoDB、Athena、Redshift、S3 Tables など</li>
+      <li>プレビュー中：オントロジー取り込み、Snowflake / Databricks カタログ対応、メタデータ・リネージの自動発見</li>
+      <li>コード対応：2027年初頭に提供予定</li>
+    </ul></div>
+    <p class="muted">見取り図での位置づけ：土台②「文脈」そのものです。発表01の Greenlight が「やってはいけないこと」を決めるのに対し、Context は「正しく理解するための下敷き」を与えます。</p>
+    <p class="src">出典：<a href="https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation" target="_blank" rel="noopener">About Amazon「AWS Context」（2026-12-01）</a></p>
+  </section>
+
+  <div class="prevnext">
+    <a class="pn-card" href="#/ergo"><span class="dir">← 前の発表</span><b>02 Ergo — 速くて安い新しい頭脳</b></a>
+    <a class="pn-card next" href="#/iam-agents"><span class="dir">次の発表 →</span><b>04 IAM for Agents — エージェントの身分証</b></a>
+  </div>
+  <footer>出典：About Amazon 公式発表（2026-12-01）に基づく。提供状況は発表時点のもの。</footer>
+</div>
+
+<!-- ================= DETAIL 04 IAM FOR AGENTS ================= -->
+<div class="view" id="view-iam-agents">
+  <a class="backlink" href="#/">← 目次（発表一覧）に戻る</a>
+  <header class="detail-hero">
+    <div class="hero-meta"><span class="pill">発表 04 / 13</span><span class="badge pv">プレビュー</span><span class="pill orange">ルールと信頼の発表</span></div>
+    <p class="svc-name">AWS IAM for Agents</p>
+    <h1>エージェント1体ごとに「検証できる身分証」が付く</h1>
+    <p class="lead">エージェントが増えると、「あの操作はどのエージェントがやったのか」が分からなくなります。IAM for Agents は、エージェント1体1体に<strong>検証可能な身分証</strong>を与え、行動の帰属をはっきりさせる IAM の新機能です。</p>
+  </header>
+
+  <div class="summary-box"><h2>概要 — 3行で</h2><ol>
+    <li><b>エージェントごとに身分証が発行される。</b>既存の IAM ロールとポリシーの上に載る形で、作り直しは不要。</li>
+    <li><b>行動の帰属が分かる。</b>サブエージェント（エージェントが呼び出した子エージェント）を含め、誰が何をしたかが追える。</li>
+    <li><b>記録は CloudTrail にエージェント単位で残る。</b>監査や事故調査で「どのエージェントの仕業か」を後から確認できる。</li>
+  </ol></div>
+
+  <section style="padding-top:28px">
+    <div class="sec-head"><span class="sec-no">背景</span><h2 class="sec-title">なぜ必要だったのか</h2></div>
+    <p>従来の IAM は「人」や「プログラム（サービス）」に権限を与える設計でした。ところがエージェントは、人の代わりに動き、別のエージェントを呼び出し、外部サービスとも連携する新しい存在です。複数のエージェントが同じロールを共有していると、問題が起きたときに「どのエージェントが、誰の指示でやったのか」を切り分けられません。</p>
+    <p>責任の所在が曖昧なままでは、本番業務にエージェントを入れられません。IAM for Agents は、エージェントという新しい「主体」を IAM の世界に正式に迎え入れる発表です。外部サービスと連携するための業界標準の認証情報を発行できる点も、実務では重要です。</p>
+    <div class="shift">
+      <div class="shift-box now"><span class="tag">今まで</span><strong>共有ロールで動くエージェント</strong><p>複数のエージェントが同じ権限を使い回す。ログを見ても、どのエージェントの行動か区別しにくい。</p></div>
+      <div class="shift-arrow" aria-hidden="true">→</div>
+      <div class="shift-box"><span class="tag">これから</span><strong>1体ごとの身分証と記録</strong><p>エージェント単位で身元が検証でき、行動は CloudTrail に個別に記録される。親子関係（サブエージェント）も追える。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">仕組み</span><h2 class="sec-title">身分証はどう働くか</h2></div>
+    <div class="anim-box" data-anim>
+      <h3>図解：エージェントの行動が記録されるまで（4ステップ）</h3>
+      <div class="anim-steps">
+        <div class="anim-step active" data-caption="エージェントを登録すると、検証可能な身分証が発行されます。土台は既存の IAM ロールとポリシーなので、今の権限設計をそのまま活かせます。"><span class="n">STEP 1</span><b>身分証を発行</b><span>IAM ロール＋ポリシーの上に</span></div>
+        <div class="anim-step" data-caption="エージェントが作業するときは、この身分証を携えて動きます。外部サービスと連携する場合も、業界標準の認証情報で身元を示せます。"><span class="n">STEP 2</span><b>身分証を持って作業</b><span>外部連携の認証も発行</span></div>
+        <div class="anim-step" data-caption="エージェントが別のエージェント（サブエージェント）を呼び出した場合も、親子のつながりが分かる形で帰属が記録されます。"><span class="n">STEP 3</span><b>子エージェントも追跡</b><span>呼び出し関係を保持</span></div>
+        <div class="anim-step" data-caption="すべての行動は CloudTrail にエージェント単位で記録されます。後から「どのエージェントが何をしたか」を検証できます。"><span class="n">STEP 4</span><b>記録が残る</b><span>CloudTrail に個別記録</span></div>
+      </div>
+      <p class="anim-caption">エージェントを登録すると、検証可能な身分証が発行されます。土台は既存の IAM ロールとポリシーなので、今の権限設計をそのまま活かせます。</p>
+      <div class="anim-controls"><button class="btn primary anim-play" type="button">▶ 自動再生</button><button class="btn anim-next" type="button">次のステップ →</button></div>
+    </div>
+    <div class="example-box"><span class="k">Greenlight（発表01）との違い</span><p>Greenlight は「やってよいことのルール」を縛る仕組み、IAM for Agents は「誰がやったか」を明らかにする仕組みです。ルール（01）と身分証（04）は、信頼の土台として対になる発表です。</p></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">誰が嬉しいか</span><h2 class="sec-title">立場別に見ると</h2></div>
+    <div class="personas">
+      <div class="persona"><h4>🛡 情シス・セキュリティ</h4><p>エージェントごとの権限管理と監査証跡が揃う。「得体の知れないAIが動いている」状態から脱却できる。</p></div>
+      <div class="persona"><h4>🌱 開発者</h4><p>既存の IAM の知識と設計がそのまま使える。エージェント専用の認証を自前で作り込む必要がない。</p></div>
+      <div class="persona"><h4>💼 監査・ガバナンス担当</h4><p>CloudTrail の記録で行動を事後に検証できる。規制産業でもエージェント導入の説明がしやすくなる。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">提供状況</span><h2 class="sec-title">今すぐ使える？</h2></div>
+    <div class="status-box"><h3>🔬 プレビュー</h3><ul>
+      <li>提供形態：プレビュー（試用段階）</li>
+      <li>土台：既存の IAM ロールとポリシーの上で動作</li>
+      <li>料金・対応リージョン：公式発表に明記なし（未発表）</li>
+    </ul></div>
+    <p class="muted">見取り図での位置づけ：土台③「ルールと信頼」の一角です。発表10（Continuum for agents）は、この身分証の考え方を「他社クラウド上のエージェント発見」に広げたものと読めます。</p>
+    <p class="src">出典：<a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" target="_blank" rel="noopener">AWS News Blog「AWS builds for more ambitious agents」</a></p>
+  </section>
+
+  <div class="prevnext">
+    <a class="pn-card" href="#/context"><span class="dir">← 前の発表</span><b>03 AWS Context — 会社の仕事の地図</b></a>
+    <a class="pn-card next" href="#/assurance"><span class="dir">次の発表 →</span><b>05 Assurance — 監査対応を常時準備に</b></a>
+  </div>
+  <footer>出典：AWS News Blog 公式発表に基づく。提供状況は発表時点のもの。</footer>
+</div>
+
+<!-- ================= DETAIL 05 ASSURANCE ================= -->
+<div class="view" id="view-assurance">
+  <a class="backlink" href="#/">← 目次（発表一覧）に戻る</a>
+  <header class="detail-hero">
+    <div class="hero-meta"><span class="pill">発表 05 / 13</span><span class="badge ga">正式リリース</span><span class="pill orange">ルールと信頼の発表</span></div>
+    <p class="svc-name">AWS Assurance</p>
+    <h1>監査対応が「いつも準備できている状態」になる</h1>
+    <p class="lead">監査のたびに証拠集めで奔走する——その繰り返しを終わらせるためのサービスです。AWS 環境を<strong>継続的にスキャンして証拠を集め続け</strong>、規制の枠組みにひも付けておくことで、「質問が来たら答えはもうある」状態を目指します。</p>
+  </header>
+
+  <div class="summary-box"><h2>概要 — 3行で</h2><ol>
+    <li><b>証拠集めが自動で続く。</b>AWS 環境を継続的にスキャンし、証拠を収集してバージョン管理する。</li>
+    <li><b>規制の枠組みにひも付く。</b>15超の組み込み規制フレームワークに対応し、自社独自のフレームワークも使える。</li>
+    <li><b>範囲は広い。</b>600超の AWS リソース種別をアカウント横断で発見。AgentCore で作ったエージェントも対象に含まれる。</li>
+  </ol></div>
+
+  <div class="stat-row">
+    <div class="stat-cell"><span class="num">600超</span><span class="lbl">発見対象の AWS リソース種別</span></div>
+    <div class="stat-cell"><span class="num">15超</span><span class="lbl">組み込みの規制フレームワーク数</span></div>
+    <div class="stat-cell"><span class="num">継続的</span><span class="lbl">スキャンと証拠収集（監査のときだけではない）</span></div>
+  </div>
+
+  <section style="padding-top:28px">
+    <div class="sec-head"><span class="sec-no">背景</span><h2 class="sec-title">なぜ必要だったのか</h2></div>
+    <p>従来の監査対応は「監査が来るたびのイベント」でした。設定のスクリーンショットを集め、スプレッドシートに貼り、担当者が各チームへ確認に回る。しかもクラウド環境は日々変わるため、集めた証拠はすぐに古くなります。エージェントのような新しい要素が増えると、この負担はさらに重くなります。</p>
+    <p>Assurance は、監査対応を「イベント」から「常態」に変える発表です。環境の変化を継続的に捉えて証拠をため続け、それを規制や社内ルールの要求項目と結び付けておきます。</p>
+    <div class="shift">
+      <div class="shift-box now"><span class="tag">今まで</span><strong>監査のたびに証拠集め</strong><p>指摘が来てから人手で収集。環境は変わり続けるので、証拠の鮮度と網羅性が常に不安だった。</p></div>
+      <div class="shift-arrow" aria-hidden="true">→</div>
+      <div class="shift-box"><span class="tag">これから</span><strong>いつも準備できている状態</strong><p>継続スキャンで証拠を自動収集・版管理し、フレームワークにひも付け。質問が来た時点で答えが揃っている。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">仕組み</span><h2 class="sec-title">どうやって「常時準備」にするのか</h2></div>
+    <div class="anim-box" data-anim>
+      <h3>図解：Assurance の働き（4ステップ）</h3>
+      <div class="anim-steps">
+        <div class="anim-step active" data-caption="まず、複数アカウントにまたがって AWS 環境を走査し、600超のリソース種別を発見します。AgentCore で作ったエージェントも対象です。"><span class="n">STEP 1</span><b>環境を発見</b><span>アカウント横断で走査</span></div>
+        <div class="anim-step" data-caption="設定や状態の証拠を継続的に収集し、バージョン管理します。「いつの時点ではどうだったか」が後から再現できます。"><span class="n">STEP 2</span><b>証拠を集め続ける</b><span>収集＋バージョン管理</span></div>
+        <div class="anim-step" data-caption="集めた証拠を、15超の組み込み規制フレームワークや自社独自のルールの要求項目にひも付けます。不足している箇所が見える化されます。"><span class="n">STEP 3</span><b>枠組みにひも付け</b><span>規制・社内ルールと対応付け</span></div>
+        <div class="anim-step" data-caption="監査人や社内チェックから質問が来たとき、証拠と対応関係がすでに整理されているため、その場で回答できます。"><span class="n">STEP 4</span><b>質問に即答</b><span>答えが用意されている状態</span></div>
+      </div>
+      <p class="anim-caption">まず、複数アカウントにまたがって AWS 環境を走査し、600超のリソース種別を発見します。AgentCore で作ったエージェントも対象です。</p>
+      <div class="anim-controls"><button class="btn primary anim-play" type="button">▶ 自動再生</button><button class="btn anim-next" type="button">次のステップ →</button></div>
+    </div>
+    <div class="two-col">
+      <div class="mini-cell"><span class="k">エージェントも対象</span><p>AgentCore で構築したエージェントも発見・証拠収集の対象に含まれます。「AIの部分だけ監査の網から漏れる」という事態を避ける設計です。</p></div>
+      <div class="mini-cell"><span class="k">独自フレームワーク対応</span><p>組み込みの規制フレームワークだけでなく、自社独自のルールセットも登録できます。業界規制と社内規程の両方を1つの土台で扱えます。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">誰が嬉しいか</span><h2 class="sec-title">立場別に見ると</h2></div>
+    <div class="personas">
+      <div class="persona"><h4>📋 コンプライアンス担当</h4><p>監査直前の証拠集め合戦から解放される。不足項目が事前に見えるので、指摘されてから慌てない。</p></div>
+      <div class="persona"><h4>🛡 情シス・セキュリティ</h4><p>アカウント横断の可視化がそのまま手に入る。エージェントを含む全体像を継続的に把握できる。</p></div>
+      <div class="persona"><h4>💼 経営・事業部門</h4><p>規制産業でも AI 導入を進めやすくなる。「監査に耐えられるか」が導入判断のブレーキになりにくい。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">提供状況</span><h2 class="sec-title">今すぐ使える？</h2></div>
+    <div class="status-box"><h3>✅ 正式リリース（GA）</h3><ul>
+      <li>本体：GA</li>
+      <li>料金：公式発表に記載なし（未発表）</li>
+      <li>対応フレームワーク：15超の組み込み＋自社独自フレームワーク</li>
+    </ul></div>
+    <p class="muted">見取り図での位置づけ：土台③「ルールと信頼」の監査側を担います。発表01（ルールで縛る）・発表04（身分証で記録する）と合わせると、「縛る→記録する→証明する」の一連の流れが揃います。</p>
+    <p class="src">出典：<a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" target="_blank" rel="noopener">AWS News Blog「AWS builds for more ambitious agents」</a></p>
+  </section>
+
+  <div class="prevnext">
+    <a class="pn-card" href="#/iam-agents"><span class="dir">← 前の発表</span><b>04 IAM for Agents — エージェントの身分証</b></a>
+    <a class="pn-card next" href="#/gateway"><span class="dir">次の発表 →</span><b>06 Bedrock Gateway — モデル利用の財布と振り分け</b></a>
+  </div>
+  <footer>出典：AWS News Blog 公式発表に基づく。提供状況は発表時点のもの。</footer>
+</div>
+
+<!-- ================= DETAIL 06 GATEWAY ================= -->
+<div class="view" id="view-gateway">
+  <a class="backlink" href="#/">← 目次（発表一覧）に戻る</a>
+  <header class="detail-hero">
+    <div class="hero-meta"><span class="pill">発表 06 / 13</span><span class="badge pv">ゲーテッド・プレビュー</span><span class="pill orange">コスト管理の発表</span></div>
+    <p class="svc-name">Amazon Bedrock Gateway ＋ スマートルーティング</p>
+    <h1>モデル利用の「財布」と「賢い振り分け」が Bedrock に付いた</h1>
+    <p class="lead">AIの利用が全社に広がると、「誰がいくら使ったか分からない」「全部を最上位モデルで回して高くつく」が起きます。この発表は、<strong>予算の上限を仕組みで守り</strong>、仕事の難しさに応じて<strong>モデルを自動で使い分ける</strong>2つの機能です。</p>
+  </header>
+
+  <div class="summary-box"><h2>概要 — 3行で</h2><ol>
+    <li><b>Bedrock Gateway が会社全体のモデル利用を1か所で管理する。</b>ユーザー・グループ・IAM ロールごとに、使えるモデルと「ドル建ての予算上限」を決められる。</li>
+    <li><b>上限に達したら、モデルに届く前に止める。</b>各レスポンスには残り予算が表示され、変更はすべて CloudTrail に記録される。Bedrock 外のモデルにも対応。</li>
+    <li><b>スマートルーティングが仕事の難しさでモデルを自動選択する。</b>早期結果では最上位モデルだけを使う場合と同等の品質で、推論コストが40〜50%減った。</li>
+  </ol></div>
+
+  <div class="stat-row">
+    <div class="stat-cell"><span class="num">40〜50%減</span><span class="lbl">スマートルーティングの早期結果（同等品質で）</span></div>
+    <div class="stat-cell"><span class="num">平均57%減</span><span class="lbl">monday.com の社内ベンチマークでの削減幅</span></div>
+    <div class="stat-cell"><span class="num">30万超</span><span class="lbl">Bedrock のアクティブ顧客数（2026年10月時点）</span></div>
+  </div>
+
+  <section style="padding-top:28px">
+    <div class="sec-head"><span class="sec-no">背景</span><h2 class="sec-title">なぜ必要だったのか</h2></div>
+    <p>Bedrock の利用は急拡大しています。アクティブ顧客は30万を超え、2026年初めから顧客の利用額は10倍超に増えました。利用が広がるほど、「部門ごとの予算管理ができない」「念のため全部を最上位モデルにしてコストが膨らむ」という管理側の課題が深刻になります。</p>
+    <p>特にコスト面では、要約のような簡単な仕事と、複雑な推論が必要な仕事が混在しているのに、同じ高性能モデルで処理している無駄が大きな割合を占めます。Gateway（財布）とスマートルーティング（振り分け）は、この2つの課題へのセットの回答です。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">仕組み</span><h2 class="sec-title">財布と振り分けはどう働くか</h2></div>
+    <div class="anim-box" data-anim>
+      <h3>図解：リクエストが処理されるまで（4ステップ）</h3>
+      <div class="anim-steps">
+        <div class="anim-step active" data-caption="社内のユーザーやアプリからのリクエストは、まず Gateway を通ります。誰が・どのグループが・いくらの予算枠で使うかがここで管理されています。"><span class="n">STEP 1</span><b>Gateway を通る</b><span>利用者と予算枠を確認</span></div>
+        <div class="anim-step" data-caption="予算上限に達していたら、リクエストはモデルに届く前に止められます。使いすぎてから気づくのではなく、仕組みとして超過を防ぎます。各レスポンスには残り予算も表示されます。"><span class="n">STEP 2</span><b>予算チェック</b><span>上限なら到達前に停止</span></div>
+        <div class="anim-step" data-caption="スマートルーティングがリクエストの難しさを判断し、同じモデルファミリーの中で最適なモデルを選びます。難しい仕事は高性能モデル、簡単な要約は安いモデルへ。"><span class="n">STEP 3</span><b>難しさで振り分け</b><span>最適なモデルを自動選択</span></div>
+        <div class="anim-step" data-caption="結果として、最上位モデルだけを使い続ける場合と同等の品質で、推論コストが40〜50%下がったという早期結果が出ています。設定変更は CloudTrail に記録されます。"><span class="n">STEP 4</span><b>同品質で安く</b><span>コスト40〜50%減（早期結果）</span></div>
+      </div>
+      <p class="anim-caption">社内のユーザーやアプリからのリクエストは、まず Gateway を通ります。誰が・どのグループが・いくらの予算枠で使うかがここで管理されています。</p>
+      <div class="anim-controls"><button class="btn primary anim-play" type="button">▶ 自動再生</button><button class="btn anim-next" type="button">次のステップ →</button></div>
+    </div>
+    <div class="example-box"><span class="k">切り替え前の試運転ができる</span><p>スマートルーティングは、いきなり本番を切り替えなくても、自分の実際のトラフィックで「シャドーモード」の試運転ができます。実際にどれだけ節約できるかを確認してから導入を決められます。対応モデルは Anthropic と OpenAI です。</p></div>
+    <div class="two-col">
+      <div class="mini-cell"><span class="k">複数アカウントで共有</span><p>1つのゲートウェイを複数アカウントで共有できます。部門ごとにアカウントが分かれていても、会社全体の財布として一元管理できます。</p></div>
+      <div class="mini-cell"><span class="k">Bedrock 外のモデルにも対応</span><p>Gateway の管理対象は Bedrock のモデルだけではありません。他のモデルを使う経路も同じ財布で管理できる設計です。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">誰が嬉しいか</span><h2 class="sec-title">立場別に見ると</h2></div>
+    <div class="personas">
+      <div class="persona"><h4>💼 AI 活用の予算責任者</h4><p>部門・グループ単位でドル建ての上限を置ける。「月末に請求を見て驚く」から「上限の範囲で安心して使わせる」へ。</p></div>
+      <div class="persona"><h4>🌱 開発者</h4><p>モデルの使い分けを自前で実装しなくてよい。シャドーモードで効果を測ってから切り替えられるので導入のリスクも低い。</p></div>
+      <div class="persona"><h4>🛡 情シス・ガバナンス</h4><p>誰がどのモデルを使えるかが IAM ロールと結び付き、変更履歴も CloudTrail に残る。利用実態の把握と統制が両立する。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">提供状況</span><h2 class="sec-title">今すぐ使える？</h2></div>
+    <div class="status-box"><h3>🔬 ゲーテッド・プレビュー（申し込み・承認制の限定公開）</h3><ul>
+      <li>提供形態：ゲーテッド・プレビュー</li>
+      <li>スマートルーティングの対応モデル：Anthropic、OpenAI</li>
+      <li>料金・対象リージョンの詳細：公式発表に明記なし（未発表）</li>
+    </ul></div>
+    <p class="muted">見取り図での位置づけ：土台④「コスト管理」そのものです。発表02の Ergo（安い頭脳）と組み合わせると、「安いモデルの登場」と「賢い使い分け」の両輪でコストが下がる構図が見えます。なお、昨年の AgentCore Gateway（道具の入口）とは別の機能です。</p>
+    <p class="src">出典：<a href="https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs" target="_blank" rel="noopener">About Amazon「Amazon Bedrock Gateway and smart routing」（2026-12-01）</a></p>
+  </section>
+
+  <div class="prevnext">
+    <a class="pn-card" href="#/assurance"><span class="dir">← 前の発表</span><b>05 Assurance — 監査対応を常時準備に</b></a>
+    <a class="pn-card next" href="#/athena-duckdb"><span class="dir">次の発表 →</span><b>07 Athena × DuckDB — 最大2倍速・半額に</b></a>
+  </div>
+  <footer>出典：About Amazon 公式発表（2026-12-01）に基づく。提供状況は発表時点のもの。</footer>
+</div>
+
+<!-- ================= DETAIL 07 ATHENA DUCKDB ================= -->
+<div class="view" id="view-athena-duckdb">
+  <a class="backlink" href="#/">← 目次（発表一覧）に戻る</a>
+  <header class="detail-hero">
+    <div class="hero-meta"><span class="pill">発表 07 / 13</span><span class="badge pv">プレビュー</span><span class="pill orange">データの発表</span></div>
+    <p class="svc-name">Amazon Athena（DuckDB版）</p>
+    <h1>Athena が DuckDB を載せて、最大2倍速・半額に</h1>
+    <p class="lead">S3 上のデータに SQL で質問できる Athena が、人気のオープンソース分析エンジン <strong>DuckDB</strong> を搭載しました。速くなるだけでなく、DuckDB の SQL が AWS の分析サービス全体の「共通言語」になっていく方向も示された発表です。</p>
+  </header>
+
+  <div class="summary-box"><h2>概要 — 3行で</h2><ol>
+    <li><b>速い。</b>Athena engine version 3 と比べて、クエリが最大2倍速くなった。</li>
+    <li><b>安い。</b>100GB以上の大きなクエリでは、コストが最大50%減る。</li>
+    <li><b>広がる。</b>大きなジョブを複数サーバーに分散する DuckDB Scales により、数十テラバイトのデータを数秒で処理できる。EMR と Redshift へも2027年中に展開予定。</li>
+  </ol></div>
+
+  <div class="stat-row">
+    <div class="stat-cell"><span class="num">最大2倍</span><span class="lbl">クエリ速度の向上（engine v3 比）</span></div>
+    <div class="stat-cell"><span class="num">最大50%減</span><span class="lbl">100GB以上のクエリのコスト</span></div>
+    <div class="stat-cell"><span class="num">数十TB</span><span class="lbl">DuckDB Scales で数秒処理できるデータ規模</span></div>
+  </div>
+
+  <section style="padding-top:28px">
+    <div class="sec-head"><span class="sec-no">背景</span><h2 class="sec-title">なぜ必要だったのか</h2></div>
+    <p>DuckDB は、分析用途で急速に広がったオープンソースのエンジンです。手元のパソコンでも高速に動き、SQL の書き味が良いことから、データエンジニアの標準ツールの1つになりました。一方で Athena は、サーバーの管理なしに S3 のデータを直接分析できる手軽さが強みです。</p>
+    <p>今回の発表は、この2つを組み合わせるものです。DuckDB を作ったチーム（DuckLabs）が AWS に加わり、オープンソースとしての開発は継続されます。「使い慣れた DuckDB の SQL が、そのままクラウドの大規模分析でも使える」世界に向けた一歩です。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">仕組み</span><h2 class="sec-title">何がどう速くなるのか</h2></div>
+    <div class="anim-box" data-anim>
+      <h3>図解：DuckDB版 Athena の処理（4ステップ）</h3>
+      <div class="anim-steps">
+        <div class="anim-step active" data-caption="分析者は DuckDB の SQL でクエリを書きます。手元の環境で使い慣れた書き方が、そのまま Athena で使えます。"><span class="n">STEP 1</span><b>DuckDB SQL で書く</b><span>使い慣れた文法のまま</span></div>
+        <div class="anim-step" data-caption="Athena の内部で DuckDB エンジンがクエリを実行します。従来の engine version 3 より最大2倍速く、大きなクエリではコストも下がります。"><span class="n">STEP 2</span><b>DuckDB が実行</b><span>最大2倍速・コスト減</span></div>
+        <div class="anim-step" data-caption="ジョブが大きい場合は DuckDB Scales というプラグインが働き、処理を複数サーバーに分散します。数十テラバイト規模でも数秒で結果が返ります。"><span class="n">STEP 3</span><b>大きくても分散</b><span>複数サーバーで並列処理</span></div>
+        <div class="anim-step" data-caption="この流れは Athena だけでは終わりません。2027年中に EMR と Redshift にも DuckDB が展開される予定で、サービスをまたいでも同じ SQL が通る方向です。"><span class="n">STEP 4</span><b>共通言語へ</b><span>EMR・Redshift にも展開予定</span></div>
+      </div>
+      <p class="anim-caption">分析者は DuckDB の SQL でクエリを書きます。手元の環境で使い慣れた書き方が、そのまま Athena で使えます。</p>
+      <div class="anim-controls"><button class="btn primary anim-play" type="button">▶ 自動再生</button><button class="btn anim-next" type="button">次のステップ →</button></div>
+    </div>
+    <div class="two-col">
+      <div class="mini-cell"><span class="k">関連：AWS Glue の高速化</span><p>AWS Glue が Graviton 上で動作するようになり、最大30%高速・最大34%低コストになりました。データ加工の土台側も速くなっています。</p></div>
+      <div class="mini-cell"><span class="k">関連：Redshift Serverless</span><p>Redshift Serverless は、ほぼ即座にプロビジョニング（利用開始）できるようになりました。分析基盤全体で「速く始めて、速く終わる」方向の更新が揃っています。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">誰が嬉しいか</span><h2 class="sec-title">立場別に見ると</h2></div>
+    <div class="personas">
+      <div class="persona"><h4>📊 データ分析者</h4><p>使い慣れた DuckDB の SQL がクラウドの大規模データでも通る。手元での検証と本番分析の往復が滑らかになる。</p></div>
+      <div class="persona"><h4>🗄 データ基盤チーム</h4><p>同じクエリが最大2倍速・大きなものは半額に。分析コストの最適化を、構成を変えずに得られる。</p></div>
+      <div class="persona"><h4>💼 ビジネス部門</h4><p>ダッシュボードや集計の待ち時間が減り、大きなデータでも数秒で答えが返る場面が増える。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">提供状況</span><h2 class="sec-title">今すぐ使える？</h2></div>
+    <div class="status-box"><h3>🔬 プレビュー</h3><ul>
+      <li>提供形態：プレビュー（試用段階）</li>
+      <li>性能：engine version 3 比で最大2倍速、100GB以上のクエリでコスト最大50%減</li>
+      <li>展開予定：EMR と Redshift へ2027年中に DuckDB を展開予定</li>
+      <li>料金・対応リージョンの詳細：公式発表に明記なし（未発表）</li>
+    </ul></div>
+    <p class="muted">見取り図での位置づけ：土台の上に載る「データの共通言語」です。発表03の AWS Context が作る「会社の地図」と合わせると、エージェントが正しいデータへ速くたどり着く絵が見えます。</p>
+    <p class="src">出典：<a href="https://www.aboutamazon.com/news/aws/amazon-athena-duckdb-faster-analytics-queries" target="_blank" rel="noopener">About Amazon「Amazon Athena with DuckDB」（2026-12-01）</a></p>
+  </section>
+
+  <div class="prevnext">
+    <a class="pn-card" href="#/gateway"><span class="dir">← 前の発表</span><b>06 Bedrock Gateway — モデル利用の財布と振り分け</b></a>
+    <a class="pn-card next" href="#/trainium"><span class="dir">次の発表 →</span><b>08 Trainium3SR / Trainium4 — 推論専用チップ</b></a>
+  </div>
+  <footer>出典：About Amazon 公式発表（2026-12-01）に基づく。提供状況は発表時点のもの。</footer>
+</div>
+
+<!-- ================= DETAIL 08 TRAINIUM ================= -->
+<div class="view" id="view-trainium">
+  <a class="backlink" href="#/">← 目次（発表一覧）に戻る</a>
+  <header class="detail-hero">
+    <div class="hero-meta"><span class="pill">発表 08 / 13</span><span class="badge pv">限定プレビュー</span><span class="pill orange">計算力の発表</span></div>
+    <p class="svc-name">AWS Trainium3SR / Trainium4</p>
+    <h1>推論専用チップ Trainium3SR と、次世代 Trainium4 の予告</h1>
+    <p class="lead">AIの「考える速さ」を決めるのはチップです。新システム Trainium3SR は、<strong>質問の読み込みと回答の生成で担当チップを分ける</strong>ことで推論を高速化しました。次世代の Trainium4 の性能目標もあわせて示されています。</p>
+  </header>
+
+  <div class="summary-box"><h2>概要 — 3行で</h2><ol>
+    <li><b>Trainium3SR は推論専用システム。</b>Trainium3 がプロンプトの読み込み（prefill）、SRAM ベースの新チップが回答生成（decode）を担当する分業体制。</li>
+    <li><b>Ergo の Turbo モードはこの上で動く。</b>毎秒最大2,200トークンという速度は、このチップ構成の成果。</li>
+    <li><b>Trainium4 は2027年後半に提供開始予定。</b>Trainium3 比で演算能力10倍、メモリ帯域5倍、メモリ容量2倍の見込み（当初の目標から上方修正）。</li>
+  </ol></div>
+
+  <section style="padding-top:28px">
+    <div class="sec-head"><span class="sec-no">背景</span><h2 class="sec-title">なぜ「分業」なのか</h2></div>
+    <p>AIの応答生成には性質の違う2つの段階があります。質問を読み込む prefill は「まとめて大量に計算する」仕事、答えを1トークンずつ生み出す decode は「速いメモリから少しずつ読みながら進める」仕事です。1種類のチップで両方をこなすと、どちらかに合わせた妥協が必要でした。</p>
+    <p>Trainium3SR は、読み込みが得意な Trainium3 と、高速メモリ（SRAM）を積んだ生成向けチップを組み合わせ、それぞれの得意分野に専念させる設計です。また、チップ設計そのものにも AI エージェントが活用され、約1週間で従来数か月分の作業を完了し、約30%エネルギー効率の良い回路が生まれたと発表されています。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">仕組み</span><h2 class="sec-title">分業の流れと次世代の姿</h2></div>
+    <div class="anim-box" data-anim>
+      <h3>図解：Trainium3SR の分業（4ステップ）</h3>
+      <div class="anim-steps">
+        <div class="anim-step active" data-caption="ユーザーの質問（プロンプト）が届きます。まず読み込みの段階から始まります。"><span class="n">STEP 1</span><b>質問が届く</b><span>プロンプト入力</span></div>
+        <div class="anim-step" data-caption="Trainium3 が質問を読み込み（prefill）、文脈を計算します。大量の並列計算が得意なチップがここを担当します。"><span class="n">STEP 2</span><b>読み込みは Trainium3</b><span>prefill を担当</span></div>
+        <div class="anim-step" data-caption="回答の生成（decode）は、SRAM ベースの新チップが担当。高速なメモリのすぐそばで1トークンずつ生み出すため、生成速度が跳ね上がります。"><span class="n">STEP 3</span><b>生成は新チップ</b><span>decode を担当</span></div>
+        <div class="anim-step" data-caption="この分業の上で Ergo の Turbo モードが動き、毎秒最大2,200トークンを実現します。利用者から見えるのは「応答が速い」という体験です。"><span class="n">STEP 4</span><b>速い応答に</b><span>Ergo Turbo 2,200/秒</span></div>
+      </div>
+      <p class="anim-caption">ユーザーの質問（プロンプト）が届きます。まず読み込みの段階から始まります。</p>
+      <div class="anim-controls"><button class="btn primary anim-play" type="button">▶ 自動再生</button><button class="btn anim-next" type="button">次のステップ →</button></div>
+    </div>
+    <div class="two-col">
+      <div class="mini-cell"><span class="k">Trainium4 の見込み（2027年後半）</span><ul><li>演算能力：Trainium3 比 10倍（当初目標6倍から上方修正）</li><li>メモリ帯域：5倍</li><li>メモリ容量：2倍</li><li>新量子化技術 CPTC で KV キャッシュを3.5倍圧縮しつつ品質を維持</li></ul></div>
+      <div class="mini-cell"><span class="k">大口の採用</span><p>OpenAI は2027年から2GW分の Trainium 容量を確保。Anthropic の Claude は100万超の Trainium2 チップ上で動作しています。自社チップが大手AI企業の計算基盤にもなっていることが示されました。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">誰が嬉しいか</span><h2 class="sec-title">立場別に見ると</h2></div>
+    <div class="personas">
+      <div class="persona"><h4>💬 対話サービスの開発者</h4><p>応答の「出だしの速さ」と「流れの速さ」が体験を決める。推論専用設計はチャットや音声エージェントの体感に直結する。</p></div>
+      <div class="persona"><h4>💼 AI 基盤の調達担当</h4><p>OpenAI や Anthropic の採用実績は、自社チップ路線の供給能力を判断する材料になる。</p></div>
+      <div class="persona"><h4>🌱 一般の利用者</h4><p>チップの話は遠く見えるが、最終的には「AIの返事が速くなる・利用料が下がる」という形で効いてくる。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">提供状況</span><h2 class="sec-title">今すぐ使える？</h2></div>
+    <div class="status-box"><h3>🔬 限定プレビュー／将来予告</h3><ul>
+      <li>Trainium3SR：限定プレビュー</li>
+      <li>Trainium4：2027年後半に提供開始予定</li>
+      <li>料金：公式発表に明記なし（未発表）</li>
+    </ul></div>
+    <p class="muted">見取り図での位置づけ：土台①「計算力」の推論側です。発表02（Ergo）の Turbo モードは、このチップの上で初めて成り立ちます。</p>
+    <p class="src">出典：<a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" target="_blank" rel="noopener">About Amazon「AWS Trainium3SR」（2026-12-01）</a></p>
+  </section>
+
+  <div class="prevnext">
+    <a class="pn-card" href="#/athena-duckdb"><span class="dir">← 前の発表</span><b>07 Athena × DuckDB — 最大2倍速・半額に</b></a>
+    <a class="pn-card next" href="#/graviton"><span class="dir">次の発表 →</span><b>09 Graviton5 / Nitro v7 / Vera Rubin</b></a>
+  </div>
+  <footer>出典：About Amazon 公式発表（2026-12-01）に基づく。提供状況は発表時点のもの。</footer>
+</div>
+
+<!-- ================= DETAIL 09 GRAVITON ================= -->
+<div class="view" id="view-graviton">
+  <a class="backlink" href="#/">← 目次（発表一覧）に戻る</a>
+  <header class="detail-hero">
+    <div class="hero-meta"><span class="pill">発表 09 / 13</span><span class="badge new">新規提供</span><span class="pill orange">計算力の発表</span></div>
+    <p class="svc-name">Amazon EC2 — Graviton5 / Nitro v7 / NVIDIA Vera Rubin</p>
+    <h1>Graviton5 登場、NVIDIA 最新基盤の EC2 も正式リリース</h1>
+    <p class="lead">AI以外の通常の計算も含め、クラウドの土台そのものの更新です。自社 CPU の <strong>Graviton5</strong>、基盤技術の <strong>Nitro v7</strong>、そして NVIDIA の最新基盤 <strong>Vera Rubin</strong> を載せた EC2 が揃いました。</p>
+  </header>
+
+  <div class="summary-box"><h2>概要 — 3行で</h2><ol>
+    <li><b>Graviton5 ベースの EC2 インスタンスが6種類、新規提供。</b>ネットワーク特化の C9gn は Nitro v7 と組み合わせて最大600Gbps。最大120TB のローカルストレージや最大3TB のメモリを持つ機種もある。</li>
+    <li><b>Nitro v7 は1枚あたり最大1.6Tbps。</b>従来世代の4倍の帯域で、メッセージ処理速度は10倍。第5世代の Elastic Fabric Adapter（EFA）上で動作する。</li>
+    <li><b>NVIDIA Vera Rubin 基盤の EC2 P7-Rubin が GA。</b>P7-VeraRubin UltraServers も提供開始。AWS は2027〜2028年に NVIDIA GPU を200万基追加で導入予定。</li>
+  </ol></div>
+
+  <div class="stat-row">
+    <div class="stat-cell"><span class="num">600Gbps</span><span class="lbl">C9gn の最大ネットワーク速度</span></div>
+    <div class="stat-cell"><span class="num">1.6Tbps</span><span class="lbl">Nitro v7 の1枚あたり最大帯域（従来の4倍）</span></div>
+    <div class="stat-cell"><span class="num">200万基</span><span class="lbl">2027〜2028年に追加導入予定の NVIDIA GPU</span></div>
+  </div>
+
+  <section style="padding-top:28px">
+    <div class="sec-head"><span class="sec-no">背景</span><h2 class="sec-title">なぜチップの話が重要なのか</h2></div>
+    <p>クラウドの料金と速度は、最終的にはチップと基盤の効率で決まります。AWS の自社チップ事業は2026年第2四半期に年換算売上2,500億ドル超のペースに達し、Graviton は2018年の提供開始以来、顧客に累計約118億ドルのコスト削減をもたらしたと発表されました。利用顧客は18万を超えます。</p>
+    <p>今回の更新は「自社チップ（Graviton5、Nitro v7）」と「パートナーの最新 GPU（NVIDIA Vera Rubin）」の両輪です。AI学習・推論の需要増に対して、選択肢を広げながら単価を下げていく構図が続いています。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">仕組み</span><h2 class="sec-title">3つの部品の役割</h2></div>
+    <div class="anim-box" data-anim>
+      <h3>図解：EC2 を支える3層（3ステップ＋まとめ）</h3>
+      <div class="anim-steps">
+        <div class="anim-step active" data-caption="Graviton5 は AWS 自社設計の CPU です。今回6種類のインスタンスが新規提供され、用途に応じて最大120TB のローカルストレージや最大3TB のメモリを持つ機種も選べます。"><span class="n">PART 1</span><b>Graviton5 — 頭脳（CPU）</b><span>新インスタンス6種類</span></div>
+        <div class="anim-step" data-caption="Nitro v7 は、仮想化やネットワーク処理を肩代わりする基盤です。1枚あたり最大1.6Tbps（従来の4倍）、メッセージ処理は10倍に。C9gn との組み合わせで最大600Gbps のネットワークを実現します。"><span class="n">PART 2</span><b>Nitro v7 — 土台</b><span>帯域4倍・処理10倍</span></div>
+        <div class="anim-step" data-caption="AI の学習・推論向けには、NVIDIA の最新アーキテクチャ Vera Rubin を載せた P7-Rubin が GA になりました。大規模構成の UltraServers も提供開始です。"><span class="n">PART 3</span><b>Vera Rubin — AI 加速</b><span>P7-Rubin が GA</span></div>
+        <div class="anim-step" data-caption="CPU・基盤・GPU の3層がそろって更新されることで、一般の業務システムから大規模 AI まで、同じ EC2 の中で最適な組み合わせを選べます。"><span class="n">まとめ</span><b>3層そろって更新</b><span>用途ごとに最適化可能</span></div>
+      </div>
+      <p class="anim-caption">Graviton5 は AWS 自社設計の CPU です。今回6種類のインスタンスが新規提供され、用途に応じて最大120TB のローカルストレージや最大3TB のメモリを持つ機種も選べます。</p>
+      <div class="anim-controls"><button class="btn primary anim-play" type="button">▶ 自動再生</button><button class="btn anim-next" type="button">次のステップ →</button></div>
+    </div>
+    <div class="two-col">
+      <div class="mini-cell"><span class="k">Graviton の実績</span><p>2018年の提供開始以来、顧客の累計コスト削減は約118億ドル。利用顧客は18万超。自社チップ事業全体は年換算2,500億ドル超のペース（2026年第2四半期）まで成長しています。</p></div>
+      <div class="mini-cell"><span class="k">GPU の供給計画</span><p>AWS は2027〜2028年に NVIDIA GPU を200万基追加で導入予定です。AI 需要への供給コミットメントとして読み取れます。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">誰が嬉しいか</span><h2 class="sec-title">立場別に見ると</h2></div>
+    <div class="personas">
+      <div class="persona"><h4>🏗 基盤エンジニア</h4><p>ネットワーク・メモリ・ストレージの上限が大きく上がり、設計の自由度が増す。新世代への移行検討の材料が揃った。</p></div>
+      <div class="persona"><h4>💼 コスト責任者</h4><p>Graviton 系は価格性能比の改善が継続している。新インスタンスへの置き換えは、構成を変えずに効くコスト施策になりやすい。</p></div>
+      <div class="persona"><h4>🤖 AI 開発チーム</h4><p>Vera Rubin 基盤が GA になり、最新の NVIDIA 環境を EC2 でそのまま使える。学習・推論の選択肢が広がる。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">提供状況</span><h2 class="sec-title">今すぐ使える？</h2></div>
+    <div class="status-box"><h3>✅ 新規提供／GA</h3><ul>
+      <li>Graviton5 ベースの EC2 インスタンス6種類：新規提供</li>
+      <li>EC2 P7-Rubin（NVIDIA Vera Rubin 基盤）：GA</li>
+      <li>P7-VeraRubin UltraServers：提供開始</li>
+      <li>料金・対応リージョンの詳細：公式発表に明記なし（未発表）</li>
+    </ul></div>
+    <p class="muted">見取り図での位置づけ：土台①「計算力」の汎用側です。発表08（Trainium）が AI 推論の専用線なら、こちらはあらゆる計算の幹線です。</p>
+    <p class="src">出典：<a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" target="_blank" rel="noopener">About Amazon「AWS Trainium3SR」（2026-12-01）</a>、<a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" target="_blank" rel="noopener">AWS News Blog「AWS builds for more ambitious agents」</a></p>
+  </section>
+
+  <div class="prevnext">
+    <a class="pn-card" href="#/trainium"><span class="dir">← 前の発表</span><b>08 Trainium3SR / Trainium4 — 推論専用チップ</b></a>
+    <a class="pn-card next" href="#/continuum"><span class="dir">次の発表 →</span><b>10 Continuum 拡張 — 自律型セキュリティ</b></a>
+  </div>
+  <footer>出典：About Amazon、AWS News Blog 公式発表（2026-12-01）に基づく。提供状況は発表時点のもの。</footer>
+</div>
+
+<!-- ================= DETAIL 10 CONTINUUM ================= -->
+<div class="view" id="view-continuum">
+  <a class="backlink" href="#/">← 目次（発表一覧）に戻る</a>
+  <header class="detail-hero">
+    <div class="hero-meta"><span class="pill">発表 10 / 13</span><span class="badge pv">プレビュー</span><span class="pill orange">ルールと信頼の発表</span></div>
+    <p class="svc-name">AWS Continuum（拡張）</p>
+    <h1>自律型セキュリティ Continuum が3方向に拡張</h1>
+    <p class="lead">セキュリティリスクを「機械の速度で」発見し、優先順位を付け、検証し、修復する自律型サービス Continuum に、3つの新しい守備範囲が加わりました。<strong>部品の入口、攻撃への対応、そしてエージェント自身の監視</strong>です。</p>
+  </header>
+
+  <div class="summary-box"><h2>概要 — 3行で</h2><ol>
+    <li><b>Continuum for software supply chain：</b>悪意のあるオープンソースパッケージ、エージェントスキル、MCP サーバーを、インストールされる前に検出・ブロックする。</li>
+    <li><b>Continuum for threats：</b>本番アプリへの攻撃を発見・調査し、隔離や認証情報の無効化などで自律的に対応する（人の承認が必要な場合は対応案を提示）。</li>
+    <li><b>Continuum for agents：</b>AWS / Azure / Google Cloud を横断して稼働中の AI エージェントを発見し（未登録の「シャドーエージェント」含む）、権限が本来の範囲を超えていないか確認する。</li>
+  </ol></div>
+
+  <section style="padding-top:28px">
+    <div class="sec-head"><span class="sec-no">背景</span><h2 class="sec-title">なぜ必要だったのか</h2></div>
+    <p>攻撃の速度は、人手の対応では追いつかない領域に入っています。Continuum は、Anthropic の Mythos と OpenAI の GPT-6 Cyber といった最新のセキュリティ向けモデルを活用し、毎分2,000億件のイベントを処理する脅威検知ネットワークから学ぶ設計です。</p>
+    <p>同時に、リスクの入口も増えました。開発者やエージェントが気軽に取り込むオープンソースパッケージや MCP サーバーに悪意あるものが紛れ込む問題、そして会社が把握していないエージェントが勝手に動き出す「シャドーエージェント」の問題です。Amazon は OpenSSF の悪意パッケージデータベースに19.5万件超の報告を寄せており、全体の80%超を占めるとされています。今回の3拡張は、この新しい入口への対応です。</p>
+    <div class="stat-row">
+      <div class="stat-cell"><span class="num">2,000億件/分</span><span class="lbl">脅威検知ネットワークが処理するイベント数</span></div>
+      <div class="stat-cell"><span class="num">19.5万件超</span><span class="lbl">Amazon が OpenSSF に報告した悪意パッケージ（全体の80%超）</span></div>
+      <div class="stat-cell"><span class="num">3クラウド</span><span class="lbl">エージェント発見の対象（AWS / Azure / Google Cloud）</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">仕組み</span><h2 class="sec-title">3つの守備範囲</h2></div>
+    <div class="anim-box" data-anim>
+      <h3>図解：Continuum の3つの拡張（3ステップ＋土台）</h3>
+      <div class="anim-steps">
+        <div class="anim-step active" data-caption="入口の防御です。開発者やエージェントがオープンソースパッケージ、エージェントスキル、MCP サーバーを取り込む前に検査し、悪意あるものをブロックします。「入れてから気づく」ではなく「入る前に止める」形です。"><span class="n">拡張 1</span><b>サプライチェーン</b><span>取り込む前にブロック</span></div>
+        <div class="anim-step" data-caption="本番環境の防御です。稼働中のアプリケーションへの攻撃を発見・調査し、隔離や認証情報の無効化といった対応を自律的に実行します。人の承認が必要な場面では、対応案を提示して判断を仰ぎます。"><span class="n">拡張 2</span><b>脅威への対応</b><span>発見から修復まで自律的に</span></div>
+        <div class="anim-step" data-caption="エージェント自身の防御です。AWS だけでなく Azure や Google Cloud 上で動くエージェントも発見し、未登録のシャドーエージェントを洗い出します。各エージェントの権限が本来の範囲を超えていないかも確認します。"><span class="n">拡張 3</span><b>エージェント監視</b><span>3クラウド横断で発見</span></div>
+        <div class="anim-step" data-caption="これらを支えるのが、毎分2,000億件のイベントを処理する脅威検知ネットワークと、最新のセキュリティ向けAIモデルです。AWS 上のエージェントは自動でエージェントレジストリに追加されます。"><span class="n">土台</span><b>検知ネットワーク</b><span>学習し続ける防御</span></div>
+      </div>
+      <p class="anim-caption">入口の防御です。開発者やエージェントがオープンソースパッケージ、エージェントスキル、MCP サーバーを取り込む前に検査し、悪意あるものをブロックします。「入れてから気づく」ではなく「入る前に止める」形です。</p>
+      <div class="anim-controls"><button class="btn primary anim-play" type="button">▶ 自動再生</button><button class="btn anim-next" type="button">次のステップ →</button></div>
+    </div>
+    <div class="example-box"><span class="k">発表11（OpenAI連携）とのつながり</span><p>Continuum が活用する OpenAI の GPT-6 Cyber は、発表11の連携拡大によって Bedrock 経由でも使えるようになりました。防御側のAIも「最新のモデルをすぐ使える」ことが競争力になる時代です。</p></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">誰が嬉しいか</span><h2 class="sec-title">立場別に見ると</h2></div>
+    <div class="personas">
+      <div class="persona"><h4>🛡 セキュリティ運用チーム</h4><p>発見から修復までを機械の速度で回せる範囲が広がる。人は「承認が必要な判断」に集中できる。</p></div>
+      <div class="persona"><h4>🌱 開発者</h4><p>取り込む部品の安全性を入口で担保してもらえる。エージェントに道具を渡すときの不安も減る。</p></div>
+      <div class="persona"><h4>💼 情シス・ガバナンス</h4><p>他社クラウド上のエージェントまで含めて棚卸しできる。「知らないエージェントが動いていた」を防ぐ土台になる。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">提供状況</span><h2 class="sec-title">今すぐ使える？</h2></div>
+    <div class="status-box"><h3>🔬 プレビュー</h3><ul>
+      <li>提供形態：プレビュー。早期利用には申し込みが必要（AWS Cloud ページ）</li>
+      <li>対象：サプライチェーン／脅威対応／エージェント監視の3機能</li>
+      <li>料金：公式発表に明記なし（未発表）</li>
+    </ul></div>
+    <p class="muted">見取り図での位置づけ：土台③「ルールと信頼」の実行部隊です。発表01（ルール）・04（身分証）・05（監査）と並べると、「決める→証明する→見張り続ける」の全体像になります。</p>
+    <p class="src">出典：<a href="https://www.aboutamazon.com/news/aws/aws-continuum-end-to-end-security-ai-agents" target="_blank" rel="noopener">About Amazon「AWS Continuum」（2026-12-01）</a></p>
+  </section>
+
+  <div class="prevnext">
+    <a class="pn-card" href="#/graviton"><span class="dir">← 前の発表</span><b>09 Graviton5 / Nitro v7 / Vera Rubin</b></a>
+    <a class="pn-card next" href="#/openai"><span class="dir">次の発表 →</span><b>11 AWS × OpenAI — 連携拡大</b></a>
+  </div>
+  <footer>出典：About Amazon 公式発表（2026-12-01）に基づく。提供状況は発表時点のもの。</footer>
+</div>
+
+<!-- ================= DETAIL 11 OPENAI ================= -->
+<div class="view" id="view-openai">
+  <a class="backlink" href="#/">← 目次（発表一覧）に戻る</a>
+  <header class="detail-hero">
+    <div class="hero-meta"><span class="pill">発表 11 / 13</span><span class="badge new">連携拡大</span><span class="pill orange">外部連携の発表</span></div>
+    <p class="svc-name">AWS × OpenAI</p>
+    <h1>AWS と OpenAI の連携が、セキュリティと現場支援まで拡大</h1>
+    <p class="lead">OpenAI のモデルは2026年6月から Bedrock で使えるようになっていましたが、今回の連携拡大はその先です。<strong>サイバーセキュリティ専用モデルの提供、対象顧客へのクレジット、そして両社のエンジニアが顧客の現場に入る共同支援</strong>まで広がりました。</p>
+  </header>
+
+  <div class="summary-box"><h2>概要 — 3行で</h2><ol>
+    <li><b>OpenAI のサイバー専用モデルが Bedrock で使える。</b>GPT-6 Cyber は Daybreak Red 経由で対象の AWS 顧客向けに、GPT-6 Sol / GPT-6 Luna は Daybreak Blue 経由で提供。GPT-6.2 Cyber は近日 Bedrock に登場予定。</li>
+    <li><b>対象顧客に AWS クレジットが提供される。</b>重要インフラ業界の対象顧客に1社あたり最大5万ドル、プログラム全体で最大2,500万ドル。</li>
+    <li><b>現場に入る共同支援が始まる。</b>両社のエンジニアが顧客の環境で共同開発する「フォワードデプロイエンジニアリング」は、クラウド事業者と AI ラボの共同提供として初めての取り組み。</li>
+  </ol></div>
+
+  <section style="padding-top:28px">
+    <div class="sec-head"><span class="sec-no">背景</span><h2 class="sec-title">なぜ連携が深まったのか</h2></div>
+    <p>Bedrock 上で OpenAI モデルを使う企業はすでに広がっています。AlphaSense、Amgen、Autodesk、Box、JPMorgan Chase などが利用中として紹介されました。モデルが「選べる」段階から、「セキュリティのような専門領域でどう使いこなすか」「現場の課題にどう当てはめるか」という段階に入ったことが、今回の拡大の背景です。</p>
+    <p>特にサイバーセキュリティは、攻撃側のAI活用が進む中で防御側も最新の専用モデルを必要とする領域です。AWS の Continuum（発表10）と OpenAI の Daybreak を統合し、Codex でコードを書く開発者に対して、脆弱性スキャンの結果を Continuum が AWS 環境の文脈で評価し、修正案を Daybreak に返す連携も発表されました。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">仕組み</span><h2 class="sec-title">連携の中身は3層ある</h2></div>
+    <div class="anim-box" data-anim>
+      <h3>図解：連携拡大の3層（3ステップ＋背景）</h3>
+      <div class="anim-steps">
+        <div class="anim-step active" data-caption="第1層はモデルです。OpenAI のサイバー専用モデル GPT-6 Cyber が、Daybreak Red 経由で対象の AWS 顧客に Bedrock 上で提供されます。GPT-6 Sol / Luna は Daybreak Blue 経由、GPT-6.2 Cyber は近日登場予定です。"><span class="n">第1層</span><b>専用モデルの提供</b><span>Bedrock で利用可能に</span></div>
+        <div class="anim-step" data-caption="第2層は製品同士の統合です。AWS Continuum と OpenAI Daybreak が連携し、Codex で書かれたコードの脆弱性スキャン結果を、Continuum が自社 AWS 環境の文脈で評価して、修正案を Daybreak に返します。"><span class="n">第2層</span><b>Continuum × Daybreak</b><span>スキャン→文脈評価→修正案</span></div>
+        <div class="anim-step" data-caption="第3層はお金の支援です。OpenAI が対象顧客に AWS クレジットを提供します。重要インフラ業界の対象顧客に1社あたり最大5万ドル、プログラム全体で最大2,500万ドルです。"><span class="n">第3層</span><b>クレジット提供</b><span>1社最大5万ドル</span></div>
+        <div class="anim-step" data-caption="そして人の支援です。両社のエンジニアが顧客の環境に入り込んで共同開発するフォワードデプロイエンジニアリングが始まります。モデルを渡して終わりではなく、成果が出るまで伴走する形です。"><span class="n">＋人</span><b>共同の現場支援</b><span>フォワードデプロイ</span></div>
+      </div>
+      <p class="anim-caption">第1層はモデルです。OpenAI のサイバー専用モデル GPT-6 Cyber が、Daybreak Red 経由で対象の AWS 顧客に Bedrock 上で提供されます。GPT-6 Sol / Luna は Daybreak Blue 経由、GPT-6.2 Cyber は近日登場予定です。</p>
+      <div class="anim-controls"><button class="btn primary anim-play" type="button">▶ 自動再生</button><button class="btn anim-next" type="button">次のステップ →</button></div>
+    </div>
+    <div class="two-col">
+      <div class="mini-cell"><span class="k">計算資源のつながり</span><p>発表08の通り、OpenAI は2027年から2GW分の Trainium 容量を確保しています。モデルの提供だけでなく、計算基盤の面でも両社の結び付きが強まっています。</p></div>
+      <div class="mini-cell"><span class="k">これまでの経緯</span><p>OpenAI のモデルは2026年6月から Bedrock で提供開始。今回の発表は、その土台の上にセキュリティと現場支援を積み増したものと位置づけられます。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">誰が嬉しいか</span><h2 class="sec-title">立場別に見ると</h2></div>
+    <div class="personas">
+      <div class="persona"><h4>🛡 セキュリティ部門</h4><p>サイバー専用モデルを Bedrock の管理下で使える。Continuum との統合で、自社環境の文脈を踏まえた脆弱性対応が進む。</p></div>
+      <div class="persona"><h4>🏛 重要インフラ業界の企業</h4><p>対象になれば最大5万ドルのクレジットで試行のハードルが下がる。セキュリティ強化の初期投資を抑えられる。</p></div>
+      <div class="persona"><h4>💼 AI 活用推進部門</h4><p>両社のエンジニアが現場に入る支援は、「モデルはあるが使いこなせない」段階の企業に刺さる。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">提供状況</span><h2 class="sec-title">今すぐ使える？</h2></div>
+    <div class="status-box"><h3>✅ 対象顧客向けに提供開始／近日予定が混在</h3><ul>
+      <li>GPT-6 Cyber：Daybreak Red 経由で対象の AWS 顧客が Bedrock 上で利用可能</li>
+      <li>GPT-6 Sol / GPT-6 Luna：Daybreak Blue 経由で提供</li>
+      <li>GPT-6.2 Cyber：近日 Bedrock に登場予定</li>
+      <li>クレジット：重要インフラ業界の対象顧客に1社あたり最大 $50,000（全体で最大 $25,000,000）</li>
+      <li>対象条件の詳細は公式発表で確認が必要</li>
+    </ul></div>
+    <p class="muted">見取り図での位置づけ：土台の上に載る「外部連携」です。モデル（Ergo など自社製）か外部かではなく、用途ごとに最適な頭脳を Bedrock の管理下で選べる、という AWS の戦略が表れた発表です。</p>
+    <p class="src">出典：<a href="https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai" target="_blank" rel="noopener">About Amazon「AWS and OpenAI partnership」（2026-12-01）</a></p>
+  </section>
+
+  <div class="prevnext">
+    <a class="pn-card" href="#/continuum"><span class="dir">← 前の発表</span><b>10 Continuum 拡張 — 自律型セキュリティ</b></a>
+    <a class="pn-card next" href="#/quick"><span class="dir">次の発表 →</span><b>12 AWS Quick — AI ドキュメントツール</b></a>
+  </div>
+  <footer>出典：About Amazon 公式発表（2026-12-01）に基づく。提供状況は発表時点のもの。</footer>
+</div>
+
+<!-- ================= DETAIL 12 QUICK ================= -->
+<div class="view" id="view-quick">
+  <a class="backlink" href="#/">← 目次（発表一覧）に戻る</a>
+  <header class="detail-hero">
+    <div class="hero-meta"><span class="pill">発表 12 / 13</span><span class="badge pv">プレビュー予定</span><span class="pill orange">仕事の現場の発表</span></div>
+    <p class="svc-name">AWS Quick — Quick Docs / Quick Sheets / Quick Slides</p>
+    <h1>Quick に文書・表計算・プレゼンの AI ツールが追加</h1>
+    <p class="lead">仕事のための AI ワークスペース AWS Quick に、文書・表計算・プレゼン資料を作る AI ネイティブなツールが加わりました。特徴は、<strong>人とエージェントが同じファイルを一緒に編集する</strong>ことです。</p>
+  </header>
+
+  <div class="summary-box"><h2>概要 — 3行で</h2><ol>
+    <li><b>3つのツールが追加される。</b>Quick Docs（文書）、Quick Sheets（表計算）、Quick Slides（プレゼン）。エージェントは自分のカーソルを持ち、コメントへの返信や変更履歴付きの編集、データの最新化を行う。</li>
+    <li><b>業界向けカタログも用意された。</b>自動車、金融、法律、ライフサイエンス、石油・ガス、電力・公益、通信の7業界向けに、業界特化のエージェント・コネクター・スキル・プラグインを含むカタログがプレビュー開始。</li>
+    <li><b>開始時期は段階的。</b>Quick Docs は2026年12月にプレビュー開始、Quick Sheets / Quick Slides は2027年1月にプレビュー開始。</li>
+  </ol></div>
+
+  <section style="padding-top:28px">
+    <div class="sec-head"><span class="sec-no">背景</span><h2 class="sec-title">なぜ「同じファイルで一緒に」なのか</h2></div>
+    <p>これまでの AI 活用は、「AIに下書きを作らせて、人がオフィスソフトに貼り直す」という往復が中心でした。貼り直した時点で AI との共同作業は切れてしまい、データが古くなればまた頼み直しです。</p>
+    <p>Quick の新しいツール群は、ファイルそのものの中にエージェントが同席する形を目指します。なお Quick Docs の基盤技術は、毎月15万人超の Amazon 社員がすでに社内で利用していると発表されており、実績のある技術の一般提供という位置づけです。HP との協業で、2027年に一部の HP AI PC へ Quick を搭載する予定（ハイブリッド推論）も示されました。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">仕組み</span><h2 class="sec-title">エージェントとの共同作業の形</h2></div>
+    <div class="anim-box" data-anim>
+      <h3>図解：同じファイルで働く（4ステップ）</h3>
+      <div class="anim-steps">
+        <div class="anim-step active" data-caption="人がファイルを開くと、エージェントも同じファイルの中にいます。エージェントは自分のカーソルを持ち、どこを編集しているかが見えます。"><span class="n">STEP 1</span><b>同じファイルを開く</b><span>エージェントも同席</span></div>
+        <div class="anim-step" data-caption="人はコメントで指示を出し、エージェントはコメントに返信しながら編集します。変更は履歴付きなので、後から「誰が（何が）どこを変えたか」を確認できます。"><span class="n">STEP 2</span><b>コメントで協働</b><span>返信＋変更履歴付き編集</span></div>
+        <div class="anim-step" data-caption="表計算では、エージェントがデータの最新化も担います。Quick Sheets は500超の関数とピボットテーブルに対応し、本格的な表業務にも使える設計です。"><span class="n">STEP 3</span><b>データを最新に保つ</b><span>500超の関数に対応</span></div>
+        <div class="anim-step" data-caption="仕上がった成果物は、Kiro への受け渡しなど開発側の流れにもつなげられます。プロアクティブなアシスタントや音声モードもプレビューとして用意されています。"><span class="n">STEP 4</span><b>次の作業へつなぐ</b><span>Kiro 連携・音声モード</span></div>
+      </div>
+      <p class="anim-caption">人がファイルを開くと、エージェントも同じファイルの中にいます。エージェントは自分のカーソルを持ち、どこを編集しているかが見えます。</p>
+      <div class="anim-controls"><button class="btn primary anim-play" type="button">▶ 自動再生</button><button class="btn anim-next" type="button">次のステップ →</button></div>
+    </div>
+    <div class="two-col">
+      <div class="mini-cell"><span class="k">7業界向けカタログ（プレビュー）</span><p>自動車、金融、法律、ライフサイエンス、石油・ガス、電力・公益、通信。各業界向けのエージェント、コネクター、スキル、プラグインをまとめたもので、ゼロから組み立てる手間を減らします。</p></div>
+      <div class="mini-cell"><span class="k">その他のプレビュー機能</span><p>Kiro への受け渡し、先回りして動くプロアクティブなアシスタント、音声モードがプレビューとして発表されています。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">誰が嬉しいか</span><h2 class="sec-title">立場別に見ると</h2></div>
+    <div class="personas">
+      <div class="persona"><h4>💼 ビジネス部門</h4><p>資料作成の「AIに頼んで貼り直す」往復が消える。変更履歴があるので、AIの編集を安心して受け入れられる。</p></div>
+      <div class="persona"><h4>🏭 業界特化の現場</h4><p>7業界のカタログにより、自社業界の型から始められる。汎用ツールを使いこなすための初期構築が軽くなる。</p></div>
+      <div class="persona"><h4>🌱 開発者</h4><p>Quick から Kiro への受け渡しで、企画資料から実装への流れがつながる。仕事の上流と下流が同じ土俵に乗る。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">提供状況</span><h2 class="sec-title">今すぐ使える？</h2></div>
+    <div class="status-box"><h3>🔬 プレビュー開始予定（段階的）</h3><ul>
+      <li>Quick Docs：2026年12月にプレビュー開始</li>
+      <li>Quick Sheets / Quick Slides：2027年1月にプレビュー開始</li>
+      <li>7業界向けカタログ：プレビューで提供開始</li>
+      <li>Kiro 連携、プロアクティブアシスタント、音声モード：プレビュー</li>
+      <li>HP AI PC への Quick 搭載：2027年予定（一部機種）</li>
+    </ul></div>
+    <p class="muted">見取り図での位置づけ：土台の上に載る「仕事の現場」の1つです。キーノート1のテーマが基盤寄りの中で、一般のビジネスユーザーの日常に一番近い発表と言えます。発表日は2026年11月30日です。</p>
+    <p class="src">出典：<a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work" target="_blank" rel="noopener">About Amazon「AWS Quick」（2026-11-30）</a></p>
+  </section>
+
+  <div class="prevnext">
+    <a class="pn-card" href="#/openai"><span class="dir">← 前の発表</span><b>11 AWS × OpenAI — 連携拡大</b></a>
+    <a class="pn-card next" href="#/kiro-crew"><span class="dir">次の発表 →</span><b>13 共有 Kiro Crew — チームで使うエージェント</b></a>
+  </div>
+  <footer>出典：About Amazon 公式発表（2026-11-30）に基づく。提供状況は発表時点のもの。</footer>
+</div>
+
+<!-- ================= DETAIL 13 KIRO CREW ================= -->
+<div class="view" id="view-kiro-crew">
+  <a class="backlink" href="#/">← 目次（発表一覧）に戻る</a>
+  <header class="detail-hero">
+    <div class="hero-meta"><span class="pill">発表 13 / 13</span><span class="badge new">新機能</span><span class="pill orange">仕事の現場の発表</span></div>
+    <p class="svc-name">Kiro — 共有 Kiro Crew</p>
+    <h1>Kiro のエージェント作業を、チームで共有できるように</h1>
+    <p class="lead">開発支援エージェント Kiro の作業場を、個人のものから<strong>チームのもの</strong>に広げる発表です。1人の開発者がエージェントに行った修正が、チーム全員が使える「スキル」として蓄積されていきます。</p>
+  </header>
+
+  <div class="summary-box"><h2>概要 — 3行で</h2><ol>
+    <li><b>エージェントワークスペースをチームで共有する。</b>チームは同じメモリ・スキル・スケジュールを共有し、コードレビューや依存関係の更新などの定常業務を Crew に任せられる。</li>
+    <li><b>誰でも引き継げる。</b>チームが離れていても作業は進み、困ったら誰でも引き継いで修正できる。</li>
+    <li><b>管理の単位もチームごと。</b>各 Crew は独自の ID・権限・推論予算を持つため、プロジェクトごとのコスト管理と「誰が何を指示したか」の把握ができる。</li>
+  </ol></div>
+
+  <section style="padding-top:28px">
+    <div class="sec-head"><span class="sec-no">背景</span><h2 class="sec-title">なぜ「共有」が必要だったのか</h2></div>
+    <p>エージェントを使った開発は、これまで個人の試行錯誤に閉じがちでした。ある開発者が「このエージェントはこう指示すると上手く直す」と学んでも、その学びは本人の環境の中だけに残り、チームには広がりません。担当者が休めば、エージェントの作業も止まります。</p>
+    <p>共有 Kiro Crew は、エージェントの「働き方」そのものをチームの資産にする発表です。同時に、Kiro メモリが IDE・CLI・ウェブ・モバイル・Crew のどこでも同期されるようになったことと、ポリシー管理などのエンタープライズ管理機能が GA になりました。</p>
+    <div class="shift">
+      <div class="shift-box now"><span class="tag">今まで</span><strong>個人のエージェント</strong><p>学びは個人の環境に閉じ、担当者がいなければ作業は止まる。費用や指示の履歴も人ごとにバラバラだった。</p></div>
+      <div class="shift-arrow" aria-hidden="true">→</div>
+      <div class="shift-box"><span class="tag">これから</span><strong>チームのエージェント</strong><p>メモリ・スキル・スケジュールを共有。1人の工夫が全員のスキルになり、誰でも引き継げる。予算と権限は Crew 単位で管理。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">仕組み</span><h2 class="sec-title">チームの資産になる流れ</h2></div>
+    <div class="anim-box" data-anim>
+      <h3>図解：個人の工夫がチームの力になるまで（4ステップ）</h3>
+      <div class="anim-steps">
+        <div class="anim-step active" data-caption="ある開発者が、エージェントの作業の進め方を工夫して修正します。たとえばレビュー観点の指示を磨く、といった日々の改善です。"><span class="n">STEP 1</span><b>1人が工夫する</b><span>エージェントへの修正</span></div>
+        <div class="anim-step" data-caption="その修正は Crew の共有スキルになります。チーム全員のエージェントが、同じ働き方を使えるようになります。"><span class="n">STEP 2</span><b>スキルとして共有</b><span>全員が使える形に</span></div>
+        <div class="anim-step" data-caption="コードレビューや依存関係の更新といった定常業務は、共有されたメモリとスケジュールに沿って Crew が進めます。担当が離席していても作業は止まりません。"><span class="n">STEP 3</span><b>定常業務を任せる</b><span>不在でも作業が進む</span></div>
+        <div class="anim-step" data-caption="困ったときは誰でも作業を引き継いで修正できます。各 Crew には独自の ID・権限・推論予算があるため、コストと指示の履歴もプロジェクト単位で把握できます。"><span class="n">STEP 4</span><b>引き継ぎと管理</b><span>誰でも修正・予算管理</span></div>
+      </div>
+      <p class="anim-caption">ある開発者が、エージェントの作業の進め方を工夫して修正します。たとえばレビュー観点の指示を磨く、といった日々の改善です。</p>
+      <div class="anim-controls"><button class="btn primary anim-play" type="button">▶ 自動再生</button><button class="btn anim-next" type="button">次のステップ →</button></div>
+    </div>
+    <div class="two-col">
+      <div class="mini-cell"><span class="k">同時に GA になったもの</span><p>Kiro メモリの全環境同期（IDE・CLI・ウェブ・モバイル・Crew）と、ポリシー管理などのエンタープライズ管理機能が GA になりました。場所が変わっても同じ記憶で働けます。</p></div>
+      <div class="mini-cell"><span class="k">発表01とのつながり</span><p>Greenlight は Kiro から「govern my agent」と頼むだけで導入できます。Crew で共有するエージェントにも、ルールの統制を効かせる流れが用意されています。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">誰が嬉しいか</span><h2 class="sec-title">立場別に見ると</h2></div>
+    <div class="personas">
+      <div class="persona"><h4>🌱 開発者</h4><p>同僚の工夫したスキルをそのまま使える。自分の工夫もチームに還元でき、エージェントの使いこなしが属人化しない。</p></div>
+      <div class="persona"><h4>💼 エンジニアリング管理者</h4><p>Crew 単位で権限と推論予算を管理できる。プロジェクトごとの AI 利用コストと指示履歴が見える化される。</p></div>
+      <div class="persona"><h4>🛡 情シス・ガバナンス</h4><p>エンタープライズ管理機能（ポリシー管理など）が GA になり、会社として Kiro を展開する土台が整った。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">提供状況</span><h2 class="sec-title">今すぐ使える？</h2></div>
+    <div class="status-box"><h3>✅ 新機能として発表／一部 GA</h3><ul>
+      <li>共有 Kiro Crew：新機能として発表（2026-11-30）</li>
+      <li>Kiro メモリの全環境同期：GA</li>
+      <li>エンタープライズ管理機能（ポリシー管理など）：GA</li>
+      <li>料金の詳細：公式発表に明記なし（未発表）</li>
+    </ul></div>
+    <p class="muted">見取り図での位置づけ：土台の上に載る「仕事の現場」の開発側です。発表12の Quick（ビジネス側）と並ぶ、キーノート1の「現場」担当の発表でした。第2弾は12月4日朝に公開予定です。</p>
+    <p class="src">出典：<a href="https://www.aboutamazon.com/news/aws/kiro-crew-shared-ai-agent-enterprise" target="_blank" rel="noopener">About Amazon「Shared Kiro Crew」（2026-11-30）</a></p>
+  </section>
+
+  <div class="prevnext">
+    <a class="pn-card" href="#/quick"><span class="dir">← 前の発表</span><b>12 AWS Quick — AI ドキュメントツール</b></a>
+    <a class="pn-card next" href="#/"><span class="dir">目次へ →</span><b>発表一覧（13件）に戻る</b></a>
+  </div>
+  <footer>出典：About Amazon 公式発表（2026-11-30）に基づく。提供状況は発表時点のもの。</footer>
+</div>
+
+</div>
+
+<script>
+(function(){
+  // ---------- Router: 1 announcement = 1 view ----------
+  var routes = { '': 'view-index', '/': 'view-index',
+    '/greenlight': 'view-greenlight', '/ergo': 'view-ergo', '/context': 'view-context',
+    '/iam-agents': 'view-iam-agents', '/assurance': 'view-assurance', '/gateway': 'view-gateway',
+    '/athena-duckdb': 'view-athena-duckdb', '/trainium': 'view-trainium', '/graviton': 'view-graviton',
+    '/continuum': 'view-continuum', '/openai': 'view-openai', '/quick': 'view-quick', '/kiro-crew': 'view-kiro-crew' };
+  var lastView = null;
+  function render(){
+    var h = location.hash.replace(/^#/, '');
+    if(!routes.hasOwnProperty(h)){ return; } // in-page anchor (#glossary etc.): leave the browser's anchor scroll alone
+    var id = routes[h];
+    if(id === lastView){ return; }
+    lastView = id;
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active', v.id === id); });
+    stopAllAnims();
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', render);
+
+  // ---------- Overview map (index) ----------
+  var coreInfo = {
+    compute: { t: '① 計算力 — チップ（発表 08・09）', d: 'エージェントの応答速度とコストは、土台のチップで決まります。推論専用の Trainium3SR、次世代 Trainium4、CPU の Graviton5、NVIDIA の最新基盤まで、自社チップとパートナーの両輪で計算力を積み増しました。→ <a href="#/trainium">発表08</a>／<a href="#/graviton">発表09</a>' },
+    context: { t: '② 文脈 — AWS Context（発表 03）', d: 'エージェントが社内データで間違える原因は「文脈の不足」です。データの場所・つながり・社内用語の意味を結んだコンテキストグラフを無料で自動作成し、IAM 権限の範囲内で出典付きの答えを返します。→ <a href="#/context">発表03のページへ</a>' },
+    trust: { t: '③ ルールと信頼（発表 01・04・05・10）', d: 'Greenlight（証明できるルールで縛る）、IAM for Agents（エージェントごとの身分証）、Assurance（監査対応の常時準備）、Continuum（機械の速度で守る自律セキュリティ）。「任せても大丈夫か」への回答が4つ揃いました。→ <a href="#/greenlight">発表01</a>／<a href="#/iam-agents">発表04</a>／<a href="#/assurance">発表05</a>／<a href="#/continuum">発表10</a>' },
+    cost: { t: '④ コスト管理 — Bedrock Gateway（発表 06）', d: '会社全体のモデル利用を1か所で管理し、グループごとにドル建ての予算上限を設定。スマートルーティングが仕事の難しさでモデルを使い分け、同等品質でコスト40〜50%減という早期結果が出ています。→ <a href="#/gateway">発表06のページへ</a>' },
+    ergo: { t: '速くて安い頭脳 — Amazon Ergo（発表 02）', d: '開発とエージェント作業向けのオープンウェイトモデル。Bedrock で毎秒400トークン超、入力$1／出力$3（100万トークンあたり）。Turbo モードでは毎秒最大2,200トークンに達します。→ <a href="#/ergo">発表02のページへ</a>' },
+    duckdb: { t: 'データの共通言語 — DuckDB版 Athena（発表 07）', d: 'Athena が DuckDB を搭載し、最大2倍速・大きなクエリでコスト最大50%減に。2027年中には EMR と Redshift にも展開予定で、AWS 分析サービスの共通言語になる方向が示されました。→ <a href="#/athena-duckdb">発表07のページへ</a>' },
+    work: { t: '仕事の現場 — Quick / Kiro Crew（発表 12・13）', d: 'Quick には人とエージェントが同じファイルで働く文書・表計算・プレゼンツールが追加。Kiro はエージェントの作業場をチームで共有できるようになり、個人の工夫がチームのスキルになります。→ <a href="#/quick">発表12</a>／<a href="#/kiro-crew">発表13</a>' },
+    openai: { t: '外部連携 — AWS × OpenAI（発表 11）', d: 'OpenAI のサイバー専用モデル GPT-6 Cyber が Bedrock で利用可能に。Continuum との統合、対象顧客へのクレジット提供、両社のエンジニアによる共同の現場支援まで、連携は3層に広がりました。→ <a href="#/openai">発表11のページへ</a>' }
+  };
+  var detail = document.getElementById('coreDetail');
+  document.querySelectorAll('#view-index .core-cell').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#view-index .core-cell').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var info = coreInfo[btn.getAttribute('data-core')];
+      if(info && detail){ detail.innerHTML = '<b>' + info.t + '</b><p>' + info.d + '</p>'; }
+    });
+  });
+
+  // ---------- Step animations (per detail page) ----------
+  var timers = [];
+  function stopAllAnims(){
+    timers.forEach(function(t){ clearInterval(t); });
+    timers = [];
+    document.querySelectorAll('.anim-play').forEach(function(b){ b.textContent = '▶ 自動再生'; });
+  }
+  document.querySelectorAll('[data-anim]').forEach(function(box){
+    var steps = box.querySelectorAll('.anim-step');
+    var cap = box.querySelector('.anim-caption');
+    var idx = 0, timer = null;
+    function show(i){
+      idx = i;
+      steps.forEach(function(s,j){ s.classList.toggle('active', j === idx); });
+      cap.textContent = steps[idx].getAttribute('data-caption') || '';
+    }
+    var nextBtn = box.querySelector('.anim-next');
+    var playBtn = box.querySelector('.anim-play');
+    nextBtn.addEventListener('click', function(){ show((idx+1) % steps.length); });
+    playBtn.addEventListener('click', function(){
+      if(timer){ clearInterval(timer); timers = timers.filter(function(t){ return t !== timer; }); timer = null; playBtn.textContent = '▶ 自動再生'; return; }
+      playBtn.textContent = '⏸ 停止';
+      timer = setInterval(function(){ show((idx+1) % steps.length); }, 2600);
+      timers.push(timer);
+    });
+  });
+
+  // ---------- Glossary search (index) ----------
+  var input = document.getElementById('glossSearch');
+  if(input){
+    var terms = document.querySelectorAll('#glossList .term');
+    var empty = document.getElementById('glossEmpty');
+    input.addEventListener('input', function(){
+      var q = input.value.trim().toLowerCase(); var visible = 0;
+      terms.forEach(function(t){
+        var hay = (t.textContent + ' ' + (t.getAttribute('data-k')||'')).toLowerCase();
+        var hit = !q || hay.indexOf(q) !== -1;
+        t.style.display = hit ? '' : 'none';
+        if(hit) visible++;
+      });
+      empty.style.display = visible ? 'none' : 'block';
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
