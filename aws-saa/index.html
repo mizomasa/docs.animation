@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AWS SAA 学習ドキュメント</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #f7f5f1;
+        --surface: #ffffff;
+        --surface-2: #efeae2;
+        --ink: #1c2430;
+        --ink-soft: #4a5568;
+        --ink-faint: #718096;
+        --line: #ddd5c7;
+        --navy: #16222e;
+        --navy-2: #232f3e;
+        --accent: #e07b00;
+        --accent-strong: #c26700;
+        --accent-soft: #fdf0dd;
+        --ok: #1e7d4f;
+        --ok-soft: #e2f3ea;
+        --ng: #b3372f;
+        --ng-soft: #fbe9e7;
+        --code-bg: #16222e;
+        --code-ink: #e8edf2;
+        --shadow: 0 1px 3px rgba(22,34,46,.10), 0 8px 24px rgba(22,34,46,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10151b;
+          --surface: #1a212b;
+          --surface-2: #232d39;
+          --ink: #e9edf2;
+          --ink-soft: #b3bfcc;
+          --ink-faint: #8494a7;
+          --line: #333f4f;
+          --navy: #0b1118;
+          --navy-2: #1a2534;
+          --accent: #ff9900;
+          --accent-strong: #ffab2e;
+          --accent-soft: #3a2c14;
+          --ok: #4cc38a;
+          --ok-soft: #173528;
+          --ng: #f0837a;
+          --ng-soft: #3d1f1d;
+          --code-bg: #0b1118;
+          --code-ink: #dfe7ef;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.85;
+        -webkit-font-smoothing: antialiased;
+      }
+      code, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 96px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--navy);
+        color: #eef2f6;
+        margin: 0 -20px;
+        padding: 44px 20px 40px;
+      }
+      .hero-inner { max-width: 1180px; margin: 0 auto; }
+      .hero .path {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+        font-size: 13px; font-weight: 700; letter-spacing: .04em;
+        color: #ffb84d; margin-bottom: 18px;
+      }
+      .hero .path .arrow { color: #7d8fa3; font-weight: 400; }
+      .hero .path .future { color: #93a5b8; }
+      .hero h1 {
+        margin: 0 0 14px; font-size: clamp(28px, 5.4vw, 44px);
+        font-weight: 900; line-height: 1.25; letter-spacing: .01em;
+      }
+      .hero p { margin: 0; max-width: 46em; color: #c3cfdb; font-size: 15.5px; }
+      .hero-stats {
+        display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px;
+      }
+      .hero-stats .stat {
+        border: 1px solid #37485c; border-radius: 10px;
+        padding: 10px 16px; background: var(--navy-2);
+      }
+      .hero-stats .stat b { display: block; font-size: 19px; color: #fff; line-height: 1.3; }
+      .hero-stats .stat span { font-size: 12px; color: #93a5b8; }
+
+      /* ---------- Layout ---------- */
+      .layout { display: grid; grid-template-columns: 272px minmax(0,1fr); gap: 40px; margin-top: 36px; }
+      @media (max-width: 900px) { .layout { grid-template-columns: 1fr; gap: 8px; } }
+
+      /* ---------- TOC ---------- */
+      nav.toc { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow: auto; padding-right: 4px; }
+      @media (max-width: 900px) { nav.toc { position: static; max-height: none; } }
+      nav.toc h2 { font-size: 13px; letter-spacing: .12em; color: var(--ink-faint); margin: 0 0 12px; font-weight: 700; }
+      .toc-domain { margin-bottom: 18px; }
+      .toc-domain .d-head {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+        font-weight: 700; font-size: 14px; padding: 6px 0; border-bottom: 2px solid var(--ink);
+      }
+      .toc-domain .d-head .pct { color: var(--accent-strong); font-size: 13px; white-space: nowrap; }
+      .toc-domain ol { list-style: none; margin: 6px 0 0; padding: 0; counter-reset: ch; }
+      .toc-domain li { counter-increment: ch; }
+      .toc-domain li a, .toc-domain li .pending {
+        display: flex; align-items: baseline; gap: 9px;
+        padding: 7px 8px; border-radius: 8px; font-size: 14px; line-height: 1.5;
+        text-decoration: none; color: var(--ink-soft);
+      }
+      .toc-domain li a::before, .toc-domain li .pending::before {
+        content: counter(ch, decimal-leading-zero);
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-faint); flex: none;
+      }
+      .toc-domain li a:hover { background: var(--surface-2); color: var(--ink); }
+      .toc-domain li.current a { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+      .toc-domain li.current a::before { color: var(--accent-strong); }
+      .toc-domain li .pending { color: var(--ink-faint); }
+      .toc-domain li .tag {
+        margin-left: auto; font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
+        color: var(--accent-strong); background: var(--accent-soft);
+        border: 1px solid var(--accent); border-radius: 99px; padding: 1px 8px; flex: none;
+      }
+      .toc-domain li .tag.soon { color: var(--ink-faint); background: transparent; border-color: var(--line); }
+
+      /* ---------- Content ---------- */
+      section.block { margin-bottom: 56px; scroll-margin-top: 24px; }
+      h2.sec {
+        font-size: clamp(22px, 3.6vw, 30px); font-weight: 900; line-height: 1.35;
+        margin: 0 0 6px; padding-bottom: 12px; border-bottom: 3px solid var(--ink);
+        display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+      }
+      h2.sec .no { font-family: "IBM Plex Mono", monospace; font-size: 15px; color: var(--accent-strong); font-weight: 600; }
+      h3.sub { font-size: 18px; font-weight: 700; margin: 34px 0 10px; }
+      p { margin: 0 0 14px; }
+      .lead { font-size: 16.5px; color: var(--ink-soft); }
+      ul.tight, ol.tight { margin: 0 0 14px; padding-left: 1.4em; }
+      ul.tight li, ol.tight li { margin-bottom: 6px; }
+      strong { font-weight: 700; }
+      .term { border-bottom: 2px dotted var(--accent); font-weight: 700; }
+
+      /* 概要3行 */
+      .summary3 {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 20px 22px; margin: 22px 0 8px;
+      }
+      .summary3 .cap { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--accent-strong); margin-bottom: 10px; }
+      .summary3 ol { margin: 0; padding-left: 1.5em; font-size: 16.5px; font-weight: 500; }
+      .summary3 ol li { margin-bottom: 8px; }
+      .summary3 ol li:last-child { margin-bottom: 0; }
+
+      /* 4要素カード */
+      .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0; }
+      @media (max-width: 640px) { .grid4 { grid-template-columns: 1fr; } }
+      .el-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 18px 20px; box-shadow: var(--shadow);
+      }
+      .el-card .en { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--accent-strong); letter-spacing: .08em; }
+      .el-card h4 { margin: 4px 0 8px; font-size: 17px; font-weight: 700; }
+      .el-card p { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+      .el-card .analogy { margin-top: 10px; font-size: 13.5px; color: var(--ink); background: var(--surface-2); border-radius: 8px; padding: 8px 12px; }
+
+      /* コード */
+      pre.code {
+        background: var(--code-bg); color: var(--code-ink); border-radius: 12px;
+        padding: 18px 20px; overflow-x: auto; font-size: 13.5px; line-height: 1.7;
+        font-family: "IBM Plex Mono", ui-monospace, monospace; margin: 14px 0;
+      }
+      pre.code .k { color: #ffb84d; }
+      pre.code .s { color: #9fd3a8; }
+      pre.code .c { color: #7d8fa3; }
+      .code-cap { font-size: 13px; color: var(--ink-faint); margin: -6px 0 14px; }
+
+      /* アニメーション */
+      .anim {
+        background: var(--navy); color: #e9edf2; border-radius: 16px;
+        padding: 24px 22px 20px; margin: 20px 0;
+      }
+      .anim .cap { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: #ffb84d; margin-bottom: 6px; }
+      .anim h4 { margin: 0 0 4px; font-size: 18px; font-weight: 700; color: #fff; }
+      .anim .desc { font-size: 14px; color: #b9c6d4; min-height: 3.2em; margin: 10px 0 16px; }
+      .anim .desc b { color: #fff; }
+      .flow { display: flex; align-items: stretch; gap: 0; margin: 6px 0 4px; }
+      @media (max-width: 720px) { .flow { flex-direction: column; } }
+      .flow .node {
+        flex: 1; border: 1.5px solid #3c4f66; border-radius: 12px; background: #1d2a3a;
+        padding: 12px 12px 10px; text-align: center; transition: border-color .3s, background .3s, opacity .3s;
+        opacity: .45;
+      }
+      .flow .node .n-title { font-size: 13.5px; font-weight: 700; color: #dbe4ee; line-height: 1.45; }
+      .flow .node .n-sub { font-size: 11.5px; color: #8fa2b5; margin-top: 3px; line-height: 1.5; }
+      .flow .node.active { opacity: 1; border-color: var(--accent); background: #26374c; }
+      .flow .node.deny-hit { border-color: #e05a4e; }
+      .flow .node.allow-hit { border-color: #4cc38a; }
+      .flow .arrow {
+        align-self: center; flex: none; width: 26px; text-align: center; color: #5f7389; font-size: 15px;
+      }
+      @media (max-width: 720px) { .flow .arrow { width: auto; transform: rotate(90deg); padding: 2px 0; } }
+      .anim .verdict {
+        margin-top: 14px; border-radius: 10px; padding: 12px 16px; font-weight: 700; font-size: 15px;
+        background: #1d2a3a; color: #8fa2b5; text-align: center; transition: background .3s, color .3s;
+      }
+      .anim .verdict.allow { background: #14532d; color: #bbf7d0; }
+      .anim .verdict.deny { background: #5b211c; color: #fecaca; }
+      .anim .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center; }
+      .anim button {
+        appearance: none; border: 1px solid #4a6076; background: #22303f; color: #e9edf2;
+        border-radius: 9px; padding: 8px 16px; font-size: 14px; font-weight: 700; cursor: pointer;
+        font-family: inherit; min-height: 40px;
+      }
+      .anim button:hover { background: #2b3d50; }
+      .anim button.primary { background: var(--accent); border-color: var(--accent); color: #1c1503; }
+      .anim button.primary:hover { background: #ffab2e; }
+      .anim .dots { display: flex; gap: 6px; margin-left: auto; }
+      .anim .dots i { width: 9px; height: 9px; border-radius: 50%; background: #3c4f66; display: block; }
+      .anim .dots i.on { background: var(--accent); }
+      .scenario-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .scenario-tabs button[aria-pressed="true"] { background: #e9edf2; color: #16222e; border-color: #e9edf2; }
+
+      /* 判断ポイント・試験 */
+      .points { display: grid; gap: 12px; margin: 16px 0; }
+      .point {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 20px; box-shadow: var(--shadow);
+      }
+      .point h4 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+      .point p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+      .exam {
+        background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 14px;
+        padding: 20px 22px; margin: 18px 0;
+      }
+      .exam .cap { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--accent-strong); margin-bottom: 10px; }
+      .exam ul { margin: 0; padding-left: 1.4em; }
+      .exam li { margin-bottom: 8px; font-size: 15px; }
+      .exam li:last-child { margin-bottom: 0; }
+
+      /* 練習問題 */
+      .quiz { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 20px 22px; margin: 16px 0; }
+      .quiz .q-no { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--accent-strong); font-weight: 600; }
+      .quiz .q-text { font-weight: 700; font-size: 15.5px; margin: 6px 0 12px; }
+      .quiz .choices { display: grid; gap: 8px; }
+      .quiz .choices button {
+        appearance: none; text-align: left; border: 1.5px solid var(--line); background: var(--bg);
+        color: var(--ink); border-radius: 10px; padding: 12px 16px; font-size: 14.5px; cursor: pointer;
+        font-family: inherit; line-height: 1.6; min-height: 44px;
+      }
+      .quiz .choices button:hover { border-color: var(--accent); }
+      .quiz .choices button.correct { border-color: var(--ok); background: var(--ok-soft); }
+      .quiz .choices button.wrong { border-color: var(--ng); background: var(--ng-soft); }
+      .quiz .choices button:disabled { cursor: default; opacity: .85; }
+      .quiz .explain { display: none; margin-top: 14px; font-size: 14.5px; color: var(--ink-soft); background: var(--surface-2); border-radius: 10px; padding: 12px 16px; }
+      .quiz .explain.show { display: block; }
+      .quiz .explain b { color: var(--ink); }
+
+      /* 比較表 */
+      .table-scroll { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; }
+      table { border-collapse: collapse; width: 100%; min-width: 560px; background: var(--surface); font-size: 14.5px; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      thead th { background: var(--navy); color: #eef2f6; font-size: 13.5px; }
+      tbody tr + tr td { border-top: 1px solid var(--line); }
+      tbody th { font-weight: 700; white-space: nowrap; }
+
+      /* ロードマップ */
+      .road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; }
+      @media (max-width: 760px) { .road { grid-template-columns: 1fr; } }
+      .road .step {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 18px 20px; box-shadow: var(--shadow); position: relative;
+      }
+      .road .step .when { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--accent-strong); }
+      .road .step h4 { margin: 4px 0 8px; font-size: 17px; }
+      .road .step p { font-size: 14px; color: var(--ink-soft); margin: 0; }
+      .road .step.now { border-color: var(--accent); border-width: 2px; }
+
+      .callout {
+        border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+        padding: 16px 20px; margin: 16px 0; font-size: 14.5px; color: var(--ink-soft);
+      }
+      .callout b { color: var(--ink); }
+
+      footer.note { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-faint); }
+      .next-chapter {
+        display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+        background: var(--navy); color: #e9edf2; border-radius: 14px; padding: 20px 24px; margin-top: 8px;
+      }
+      .next-chapter .t { font-size: 13px; color: #ffb84d; font-weight: 700; letter-spacing: .1em; }
+      .next-chapter .n { font-size: 19px; font-weight: 900; color: #fff; margin-top: 2px; }
+      .next-chapter p { margin: 0; font-size: 13.5px; color: #aebccb; max-width: 34em; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="hero-inner">
+          <div class="path">
+            <span>STEP 1 ─ AWS認定 ソリューションアーキテクト アソシエイト（SAA-C03）</span>
+            <span class="arrow">→</span>
+            <span class="future">STEP 2 ─ プロフェッショナル（SAP-C02）</span>
+          </div>
+          <h1>AWS SAA 学習ドキュメント</h1>
+          <p>AWSを初めて触る人でも読み進められるよう、サービスごとに「なぜあるのか」から説き起こし、最後に「試験ではこう問われる」までを1本にまとめた学習ノート。まず土台のSAAを取り切り、その設計判断の深さのままSAPへ進むためのシリーズです。</p>
+          <div class="hero-stats">
+            <div class="stat"><b>65問 / 130分</b><span>SAA-C03 試験形式</span></div>
+            <div class="stat"><b>720 / 1000点</b><span>合格ライン（目安）</span></div>
+            <div class="stat"><b>4分野</b><span>出題範囲（公式ガイド）</span></div>
+            <div class="stat"><b>第1章 公開中</b><span>IAM から順に作成</span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="layout">
+
+        <!-- ============ 目次 ============ -->
+        <nav class="toc" aria-label="目次">
+          <h2>目次 ─ 出題範囲と学習順</h2>
+
+          <div class="toc-domain">
+            <div class="d-head"><span>セキュリティ設計</span><span class="pct">30%</span></div>
+            <ol>
+              <li class="current"><a href="#iam">IAM ─ 誰が・何を・できるか<span class="tag">学習中</span></a></li>
+              <li><span class="pending">KMS ─ 暗号化と鍵の管理<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">WAF / Shield ─ 攻撃から守る<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">Secrets Manager / SSM Parameter Store<span class="tag soon">予定</span></span></li>
+            </ol>
+          </div>
+
+          <div class="toc-domain">
+            <div class="d-head"><span>回復性のある設計</span><span class="pct">26%</span></div>
+            <ol>
+              <li><span class="pending">ELB / Auto Scaling<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">RDS / Aurora ─ Multi-AZとリードレプリカ<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">SQS / SNS / EventBridge ─ 疎結合<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">バックアップと災害復旧（RTO / RPO）<span class="tag soon">予定</span></span></li>
+            </ol>
+          </div>
+
+          <div class="toc-domain">
+            <div class="d-head"><span>高パフォーマンス設計</span><span class="pct">24%</span></div>
+            <ol>
+              <li><span class="pending">EC2 ─ インスタンスと配置<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">S3 ─ ストレージクラスと性能<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">DynamoDB ─ キー設計とキャパシティ<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">CloudFront / ElastiCache ─ キャッシュ<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">Lambda ─ サーバーレスの設計<span class="tag soon">予定</span></span></li>
+            </ol>
+          </div>
+
+          <div class="toc-domain">
+            <div class="d-head"><span>コスト最適化設計</span><span class="pct">20%</span></div>
+            <ol>
+              <li><span class="pending">VPC ─ ネットワークの基礎<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">Route 53 ─ DNSとルーティング<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">料金モデル ─ RI / Savings Plans / スポット<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">CloudWatch / Cost Explorer ─ 監視と可視化<span class="tag soon">予定</span></span></li>
+            </ol>
+          </div>
+
+          <div class="toc-domain">
+            <div class="d-head"><span>仕上げ</span><span class="pct">SAPへ</span></div>
+            <ol>
+              <li><span class="pending">模擬試験と弱点の洗い出し<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">SAPへの橋渡し ─ 組織・移行・複合設計<span class="tag soon">予定</span></span></li>
+            </ol>
+          </div>
+        </nav>
+
+        <!-- ============ 本文 ============ -->
+        <main>
+
+          <section class="block" id="roadmap">
+            <h2 class="sec"><span class="no">00</span>進め方 ─ SAAからSAPへ</h2>
+            <p class="lead">SAAは「AWSの主要サービスを使って、無難で正しい構成を組めるか」の試験。SAPはその先で、「複数アカウント・大規模・移行といった現実の制約の中で、最適な構成を選び切れるか」を問います。出題範囲の骨格は共通しているので、SAAの学習を「サービス名を覚える」で終わらせず、<strong>「なぜそのサービスを選ぶのか」まで言語化</strong>しておくことが、そのままSAPへの貯金になります。</p>
+            <div class="road">
+              <div class="step now">
+                <div class="when">いまここ</div>
+                <h4>SAA：土台を作る</h4>
+                <p>中核サービス（IAM・S3・EC2・VPC・RDS・Lambdaなど）の役割と使い分けを、設計判断ごと身につける。このドキュメントの範囲。</p>
+              </div>
+              <div class="step">
+                <div class="when">次の段階</div>
+                <h4>演習で手を動かす</h4>
+                <p>無料利用枠で実際にVPCを組み、IAMポリシーを書いてみる。試験問題の「現場の言い回し」に慣れるのはこの段階が効く。</p>
+              </div>
+              <div class="step">
+                <div class="when">最終目標</div>
+                <h4>SAP：設計判断を深める</h4>
+                <p>Organizationsによるマルチアカウント統制、移行戦略、コストと性能のトレードオフなど、SAAの知識を「組織と制約」の視点で再編集する。</p>
+              </div>
+            </div>
+            <div class="callout"><b>このドキュメントの読み方：</b>各章は「概要3行 → 背景 → 仕組み（図解アニメーション）→ 設計の判断ポイント → 試験ではこう問われる → 練習問題 → まとめ」の順で統一しています。時間がない日は、概要3行と「試験ではこう問われる」だけ拾い読みしても流れが掴める作りです。</div>
+          </section>
+
+          <!-- ============ 第1章 IAM ============ -->
+          <section class="block" id="iam">
+            <h2 class="sec"><span class="no">01</span>IAM ─ 誰が・何を・できるかを決める仕組み</h2>
+
+            <div class="summary3">
+              <div class="cap">概要 ─ 3行で言うと</div>
+              <ol>
+                <li>IAMは「AWSの中で、誰が・どのリソースに・何をできるか」を管理する土台のサービス。料金は無料で、すべての操作の入口になる。</li>
+                <li>ルールは<span class="term">ポリシー</span>というJSON文書で書き、ユーザー・グループ・ロールに貼り付けて使う。</li>
+                <li>原則は<strong>「明示的に許可されていない操作はすべて拒否」</strong>。この一点がIAMのすべての挙動と、試験問題の答えを決める。</li>
+              </ol>
+            </div>
+
+            <h3 class="sub">背景 ─ なぜIAMが必要なのか</h3>
+            <p>AWSアカウントを作ると、最初に手に入るのは<span class="term">ルートユーザー</span>という「何でもできる」全能のログインです。もしチーム全員がこの1つのログインを共有していたら、誰が何をしたか分からず、パスワードが漏れた瞬間にアカウント全体が乗っ取られ、誤操作ひとつで本番環境が消えます。</p>
+            <p>現実の会社では「開発者は開発環境だけ触れる」「請求情報は経理だけが見られる」「プログラムからはS3のこのフォルダだけ読み書きできる」といった線引きが必要です。IAMは、この線引きを<strong>人にもプログラムにも</strong>一貫して適用するための仕組みです。AWSのほぼすべてのサービス操作は、実行前にIAMのチェックを通ります。だから学習順としても最初に置くのが正解で、ここが曖昧だと他のサービスの「権限エラー」すべてが謎になります。</p>
+
+            <h3 class="sub">仕組み ─ IAMの4要素</h3>
+            <div class="grid4">
+              <div class="el-card">
+                <div class="en">IAM USER</div>
+                <h4>ユーザー</h4>
+                <p>人やアプリケーションを表す「名札」。パスワード（コンソール用）とアクセスキー（プログラム用）の2種類の認証情報を持てる。</p>
+                <div class="analogy">例え：社員証そのもの</div>
+              </div>
+              <div class="el-card">
+                <div class="en">IAM GROUP</div>
+                <h4>グループ</h4>
+                <p>ユーザーをまとめる入れ物。グループにポリシーを貼ると、全員に同じ権限が一括で付く。入社・異動のたびに個人を編集しなくて済む。</p>
+                <div class="analogy">例え：部署（開発部・経理部）</div>
+              </div>
+              <div class="el-card">
+                <div class="en">IAM ROLE</div>
+                <h4>ロール</h4>
+                <p>「必要なときだけ借りる」一時的な権限のセット。EC2やLambdaなどのAWSサービスに付けると、そのサービスが代わりにAWSを操作できる。長期の鍵を持たせないのが要点。</p>
+                <div class="analogy">例え：受付で借りる来客用バッジ</div>
+              </div>
+              <div class="el-card">
+                <div class="en">POLICY</div>
+                <h4>ポリシー</h4>
+                <p>「何を・どのリソースに・許可するか拒否するか」を書いたJSON文書。ユーザー／グループ／ロールに貼り付けて（アタッチして）初めて効力を持つ。</p>
+                <div class="analogy">例え：バッジごとに決められた入室ルール表</div>
+              </div>
+            </div>
+            <p>もう1つ、混同しやすい区別があります。<strong>認証（Authentication）</strong>は「あなたは誰か」を確認すること（ログイン）、<strong>認可（Authorization）</strong>は「あなたは何をしてよいか」を決めること（ポリシーの判定）です。IAMはこの両方を担当します。試験では「ログインはできるが操作が拒否される」というシナリオが頻出で、これは認証OK・認可NGの状態を指しています。</p>
+
+            <h3 class="sub">ポリシーの読み方 ─ JSONの3点だけ見ればいい</h3>
+            <pre class="code">{
+  <span class="k">"Version"</span>: <span class="s">"2012-10-17"</span>,
+  <span class="k">"Statement"</span>: [
+    {
+      <span class="k">"Effect"</span>: <span class="s">"Allow"</span>,            <span class="c">// 許可（Allow）か 拒否（Deny）か</span>
+      <span class="k">"Action"</span>: <span class="s">"s3:GetObject"</span>,      <span class="c">// 何の操作か（サービス:操作名）</span>
+      <span class="k">"Resource"</span>: <span class="s">"arn:aws:s3:::example-bucket/*"</span>  <span class="c">// どのリソースに対してか</span>
+    }
+  ]
+}</pre>
+            <p class="code-cap">例：example-bucket の中身を読むことだけを許可するポリシー</p>
+            <p>ポリシーは <strong>Effect（許可／拒否）・Action（操作）・Resource（対象）</strong> の組み合わせが1セット（Statement）で、複数並べられます。ここに <code>Condition</code>（条件）を足すと、「MFAで認証したときだけ」「社内IPからのときだけ」といった絞り込みができます。試験ではポリシー文書そのものが提示され、「このポリシーで何ができるか」を読ませる問題が出ます。3点セットで読む癖をつけてください。</p>
+
+            <h3 class="sub">図解 ─ リクエストはこう判定される</h3>
+            <p>誰かがAWSに操作をリクエストすると、IAMは毎回この順番で判定します。<strong>「明示的な拒否（Deny）が1つでもあれば、許可がどれだけあっても即・拒否」</strong>が最大のポイントです。下の図解で、3つのシナリオを切り替えて確認できます。</p>
+
+            <div class="anim" id="evalAnim">
+              <div class="cap">STEP ANIMATION</div>
+              <h4>IAMポリシー評価フロー</h4>
+              <div class="scenario-tabs" role="group" aria-label="シナリオ選択">
+                <button type="button" data-scn="0" aria-pressed="true">① 許可ポリシーがある</button>
+                <button type="button" data-scn="1" aria-pressed="false">② ポリシーが何もない</button>
+                <button type="button" data-scn="2" aria-pressed="false">③ 明示的な拒否がある</button>
+              </div>
+              <div class="flow" id="evalFlow">
+                <div class="node" data-node="0"><div class="n-title">リクエスト発生</div><div class="n-sub">ユーザー／ロールが<br />操作を実行</div></div>
+                <div class="arrow">→</div>
+                <div class="node" data-node="1"><div class="n-title">明示的な Deny はあるか</div><div class="n-sub">すべてのポリシーを走査</div></div>
+                <div class="arrow">→</div>
+                <div class="node" data-node="2"><div class="n-title">Allow はあるか</div><div class="n-sub">許可の記述を探す</div></div>
+                <div class="arrow">→</div>
+                <div class="node" data-node="3"><div class="n-title">結果</div><div class="n-sub">許可 または 拒否</div></div>
+              </div>
+              <p class="desc" id="evalDesc"></p>
+              <div class="verdict" id="evalVerdict">シナリオを選んで再生してください</div>
+              <div class="controls">
+                <button type="button" class="primary" id="evalPlay">▶ 再生</button>
+                <button type="button" id="evalPrev">← 前へ</button>
+                <button type="button" id="evalNext">次へ →</button>
+                <div class="dots" id="evalDots"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <p>この「デフォルト拒否 → 明示的Deny最優先 → Allowがあれば許可」の順序は、SCP（Organizations）や権限境界（Permissions Boundary）が絡む発展形でも骨格は同じです。SAPではここに複数アカウントの層が重なりますが、まずこの基本形を体に入れることが先です。</p>
+
+            <h3 class="sub">似たものの使い分け</h3>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>手段</th><th>何に使うか</th><th>試験での見分け方</th></tr></thead>
+                <tbody>
+                  <tr><th>ユーザー＋アクセスキー</th><td>AWS外のプログラムやCLIから、個人として操作する</td><td>「開発者のPCからCLIで」はこちら。ただし長期キーは漏洩リスクが論点</td></tr>
+                  <tr><th>ロール</th><td>EC2・LambdaなどAWS内のサービスに権限を渡す／別アカウントへの一時的アクセス</td><td>「EC2上のアプリがS3を読みたい」→ ロール一択。アクセスキーを埋め込む選択肢は誤答</td></tr>
+                  <tr><th>グループ</th><td>同じ権限を持つ人をまとめて管理する</td><td>「新入社員に開発チームと同じ権限を」→ グループに追加</td></tr>
+                  <tr><th>Cognito</th><td>一般ユーザー向けアプリのログイン（数万〜数百万人規模）</td><td>「スマホアプリの利用者にAWSリソースへ限定的アクセス」→ IAMユーザーではない</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="sub">設計の判断ポイント</h3>
+            <div class="points">
+              <div class="point">
+                <h4>最小権限の原則（Least Privilege）</h4>
+                <p>「仕事に必要な操作だけ」を許可するのが大原則。便利だからと <code>Action: "*"</code> の管理者権限を全員に配るのは、試験でも実務でも明確な悪手として扱われます。最初は狭く付け、CloudTrailの利用実績を見ながら広げるのが定石です。</p>
+              </div>
+              <div class="point">
+                <h4>ルートユーザーは封印する</h4>
+                <p>アカウント作成直後にやることは3つ：ルートユーザーにMFA（多要素認証）を設定する、日常作業用のIAMユーザーを作る、ルートのアクセスキーは作らない（あれば削除）。請求の全権やアカウント解約など、ルートでしかできない操作はごく一部だけです。</p>
+              </div>
+              <div class="point">
+                <h4>鍵を持たせず、ロールで渡す</h4>
+                <p>アクセスキーは「漏れたら終わり」の長期クレデンシャル。AWS内のサービスにはロールで一時クレデンシャル（自動で期限切れ・更新）を渡すのが正解です。これだけで漏洩事故の大半が構造的に防げます。</p>
+              </div>
+              <div class="point">
+                <h4>人はグループで管理し、ポリシーは直接貼らない</h4>
+                <p>個人ユーザーへ直接ポリシーを貼ると、異動・退職のたびに付け外しが漏れます。グループにポリシーを集約し、人の管理は「グループへの出入り」だけで完結させるのが運用の基本形です。</p>
+              </div>
+            </div>
+
+            <div class="exam">
+              <div class="cap">試験ではこう問われる</div>
+              <ul>
+                <li><strong>「EC2上のアプリがS3にアクセス。最も安全な方法は？」</strong> → ロール（インスタンスプロファイル）。アクセスキーをコードや環境に埋め込む選択肢は、どれだけ便利そうでも誤答。</li>
+                <li><strong>AllowとDenyが両方ある場合</strong> → 明示的Denyが常に勝つ。「許可したのに拒否される」系の問題はまずDenyの存在を疑う。</li>
+                <li><strong>「MFAを必須にしたい」</strong> → ポリシーのConditionに <code>aws:MultiFactorAuthPresent</code> を使う、が定番の答え方。</li>
+                <li><strong>監査・証跡の話が出たら</strong> → 「誰が何をしたか」の記録はIAMではなく <strong>CloudTrail</strong>。「権限の管理」と「履歴の記録」は別サービス、という切り分けが頻出。</li>
+                <li><strong>大人数のアプリ利用者</strong> → IAMユーザーを大量発行するのではなく <strong>Cognito</strong>（またはフェデレーション）。IAMはあくまでAWSを運用する側の仕組み。</li>
+              </ul>
+            </div>
+
+            <h3 class="sub">練習問題 ─ 腕試し</h3>
+
+            <div class="quiz" data-answer="1">
+              <div class="q-no">Q1</div>
+              <p class="q-text">EC2インスタンス上で動くアプリケーションが、S3バケットからファイルを読み取る必要があります。最も安全で推奨される方法はどれですか。</p>
+              <div class="choices">
+                <button type="button">IAMユーザーを作成し、アクセスキーをアプリケーションの設定ファイルに記載する</button>
+                <button type="button">S3読み取り権限を持つIAMロールを作成し、インスタンスプロファイルとしてEC2にアタッチする</button>
+                <button type="button">ルートユーザーのアクセスキーを環境変数に設定する</button>
+                <button type="button">S3バケットをパブリック公開にして、誰でも読めるようにする</button>
+              </div>
+              <div class="explain"><b>正解は2番目。</b>ロールなら一時クレデンシャルが自動発行・自動更新され、長期キーを保持しません。1と3はキー漏洩のリスク、4は最小権限の原則に反します。「AWS内のサービスに権限を渡す＝ロール」は反射で選べるように。</div>
+            </div>
+
+            <div class="quiz" data-answer="2">
+              <div class="q-no">Q2</div>
+              <p class="q-text">あるIAMユーザーには「S3への全操作を許可」するポリシーと、「特定バケットへの削除だけを拒否」するポリシーがアタッチされています。このユーザーがそのバケットのオブジェクトを削除しようとすると、どうなりますか。</p>
+              <div class="choices">
+                <button type="button">許可ポリシーの方が範囲が広いので、削除できる</button>
+                <button type="button">後にアタッチしたポリシーが優先される</button>
+                <button type="button">明示的な拒否（Deny）が優先され、削除できない</button>
+                <button type="button">コンソールでは削除できるが、CLIではできない</button>
+              </div>
+              <div class="explain"><b>正解は3番目。</b>IAMの評価では明示的Denyが無条件で最優先です。アタッチ順や範囲の広さは関係ありません。上の図解アニメーションのシナリオ③がまさにこのケースです。</div>
+            </div>
+
+            <div class="quiz" data-answer="0">
+              <div class="q-no">Q3</div>
+              <p class="q-text">新しいAWSアカウントを作成した直後に、セキュリティの観点で最初に行うべきことはどれですか。</p>
+              <div class="choices">
+                <button type="button">ルートユーザーにMFAを設定し、日常作業用のIAMユーザーを作成する</button>
+                <button type="button">ルートユーザーのアクセスキーを作成し、全メンバーに共有する</button>
+                <button type="button">全IAMユーザーに管理者権限（AdministratorAccess）を付与する</button>
+                <button type="button">請求アラートを設定するため、ルートユーザーで毎日ログインする</button>
+              </div>
+              <div class="explain"><b>正解は1番目。</b>ルートユーザーは「封印」が基本。MFAで守り、日常作業は最小権限のIAMユーザー（やIdP連携）で行います。2は共有自体が論外、3は最小権限違反、4はルートの常用が誤りです。</div>
+            </div>
+
+            <h3 class="sub">まとめ</h3>
+            <ul class="tight">
+              <li>IAMは全AWS操作の入口。「デフォルト拒否・明示的Deny最優先・Allowがあって初めて許可」の評価順序が心臓部。</li>
+              <li>4要素は ユーザー（名札）／グループ（部署）／ロール（借りるバッジ）／ポリシー（ルール表）。ポリシーは Effect・Action・Resource の3点で読む。</li>
+              <li>実務と試験の合言葉は3つ：<strong>最小権限、ルートは封印、鍵でなくロール</strong>。</li>
+              <li>「誰が何をしたか」の記録はCloudTrail、「大人数アプリのログイン」はCognito。IAMの担当範囲との切り分けが得点源。</li>
+            </ul>
+
+            <div class="next-chapter">
+              <div>
+                <div class="t">NEXT ─ 第2章（予定）</div>
+                <div class="n">KMS ─ 暗号化と鍵の管理</div>
+              </div>
+              <p>S3やEBSの「暗号化」は、実は鍵を誰が管理するかの話です。IAMで「誰が鍵を使えるか」を制御する点で、第1章の続きとして自然につながります。</p>
+            </div>
+          </section>
+
+          <footer class="note">
+            出題範囲・配点はAWS公式のSAA-C03試験ガイドに基づきます。サービス仕様は変更されることがあるため、受験前には公式ドキュメントで最新情報を確認してください。
+          </footer>
+
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        /* ---------- IAM評価フロー アニメーション ---------- */
+        var scenarios = [
+          {
+            steps: [
+              "開発者ロールの権限で、S3バケット内のファイル取得（<b>GetObject</b>）がリクエストされました。",
+              "アタッチされたポリシー全体を走査し、明示的な <b>Deny</b> がないか確認します。このシナリオでは拒否の記述はありません。",
+              "次に <b>Allow</b> の記述を探します。「S3の読み取りを許可」するポリシーが見つかりました。",
+              "Denyがなく、Allowがある ── リクエストは<b>許可</b>され、ファイルが返されます。"
+            ],
+            verdict: "結果：許可（Allow）",
+            verdictClass: "allow",
+            hitNode: -1
+          },
+          {
+            steps: [
+              "新しいIAMユーザーが、S3バケット内のファイル取得をリクエストしました。まだポリシーは何もアタッチされていません。",
+              "明示的な <b>Deny</b> はありません ── が、これは「許可」を意味しません。",
+              "<b>Allow</b> の記述も探しますが、ポリシーが存在しないため1つも見つかりません。",
+              "「許可されていない操作はすべて拒否」が発動します。これがIAMの<b>デフォルト拒否</b>です。"
+            ],
+            verdict: "結果：拒否（暗黙の Deny）",
+            verdictClass: "deny",
+            hitNode: -1
+          },
+          {
+            steps: [
+              "管理者権限に近いポリシーを持つユーザーが、特定バケットのオブジェクト<b>削除（DeleteObject）</b>をリクエストしました。",
+              "走査の結果、そのバケットの削除を禁じる明示的な <b>Deny</b> が見つかりました。この時点で判定は終了します。",
+              "Allow の確認には進みません。どれだけ広い許可ポリシーがあっても、明示的Denyは上書きできません。",
+              "リクエストは<b>拒否</b>されます。「うっかり削除」を防ぐガードレールとして使われるのがこの仕組みです。"
+            ],
+            verdict: "結果：拒否（明示的な Deny が最優先）",
+            verdictClass: "deny",
+            hitNode: 1
+          }
+        ];
+
+        var anim = document.getElementById("evalAnim");
+        var nodes = anim.querySelectorAll(".node");
+        var desc = document.getElementById("evalDesc");
+        var verdict = document.getElementById("evalVerdict");
+        var dots = document.getElementById("evalDots").children;
+        var playBtn = document.getElementById("evalPlay");
+        var tabBtns = anim.querySelectorAll(".scenario-tabs button");
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        var scn = 0, step = -1, timer = null, playing = false;
+
+        function render() {
+          var s = scenarios[scn];
+          for (var i = 0; i < nodes.length; i++) {
+            nodes[i].classList.toggle("active", i <= step);
+            nodes[i].classList.remove("deny-hit", "allow-hit");
+            if (step === 3) {
+              if (s.verdictClass === "deny" && s.hitNode === i) nodes[i].classList.add("deny-hit");
+              if (s.verdictClass === "allow" && i === 3) nodes[i].classList.add("allow-hit");
+              if (s.verdictClass === "deny" && i === 3) nodes[i].classList.add("deny-hit");
+            }
+          }
+          for (var d = 0; d < dots.length; d++) dots[d].classList.toggle("on", d <= step);
+          if (step < 0) {
+            desc.innerHTML = "再生ボタンを押すと、判定の流れを1ステップずつ追えます。";
+            verdict.textContent = "シナリオ「" + ["① 許可ポリシーがある", "② ポリシーが何もない", "③ 明示的な拒否がある"][scn] + "」";
+            verdict.className = "verdict";
+          } else {
+            desc.innerHTML = s.steps[step];
+            if (step === 3) {
+              verdict.textContent = s.verdict;
+              verdict.className = "verdict " + s.verdictClass;
+            } else {
+              verdict.textContent = "判定中… ステップ " + (step + 1) + " / 4";
+              verdict.className = "verdict";
+            }
+          }
+          playBtn.textContent = playing ? "⏸ 一時停止" : (step >= 3 ? "↺ もう一度再生" : "▶ 再生");
+        }
+
+        function stopTimer() {
+          if (timer) { clearInterval(timer); timer = null; }
+          playing = false;
+        }
+        function play() {
+          if (playing) { stopTimer(); render(); return; }
+          if (step >= 3) step = -1;
+          playing = true;
+          render();
+          timer = setInterval(function () {
+            step++;
+            if (step >= 3) { step = 3; stopTimer(); }
+            render();
+          }, reduceMotion ? 2600 : 1900);
+          if (step < 0) { step = 0; render(); }
+        }
+        function setScenario(n) {
+          stopTimer();
+          scn = n; step = -1;
+          for (var i = 0; i < tabBtns.length; i++) tabBtns[i].setAttribute("aria-pressed", i === n ? "true" : "false");
+          render();
+        }
+
+        playBtn.addEventListener("click", play);
+        document.getElementById("evalNext").addEventListener("click", function () { stopTimer(); if (step < 3) step++; render(); });
+        document.getElementById("evalPrev").addEventListener("click", function () { stopTimer(); if (step > -1) step--; render(); });
+        for (var t = 0; t < tabBtns.length; t++) {
+          (function (idx) { tabBtns[idx].addEventListener("click", function () { setScenario(idx); }); })(t);
+        }
+        render();
+
+        /* ---------- 練習問題 ---------- */
+        var quizzes = document.querySelectorAll(".quiz");
+        quizzes.forEach(function (q) {
+          var answer = parseInt(q.getAttribute("data-answer"), 10);
+          var btns = q.querySelectorAll(".choices button");
+          var explain = q.querySelector(".explain");
+          btns.forEach(function (b, i) {
+            b.addEventListener("click", function () {
+              btns.forEach(function (x) { x.disabled = true; });
+              btns[answer].classList.add("correct");
+              if (i !== answer) b.classList.add("wrong");
+              explain.classList.add("show");
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
