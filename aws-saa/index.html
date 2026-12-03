@@ -336,9 +336,12 @@
             <div class="d-head"><span>セキュリティ設計</span><span class="pct">30%</span></div>
             <ol>
               <li class="current"><a href="#iam">IAM ─ 誰が・何を・できるか<span class="tag">学習中</span></a></li>
+              <li><span class="pending">AWS Organizations ─ SCPとマルチアカウント<span class="tag soon">予定</span></span></li>
               <li><span class="pending">KMS ─ 暗号化と鍵の管理<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">CloudTrail / Config / GuardDuty ─ 監査・証跡・脅威検出<span class="tag soon">予定</span></span></li>
               <li><span class="pending">WAF / Shield ─ 攻撃から守る<span class="tag soon">予定</span></span></li>
               <li><span class="pending">Secrets Manager / SSM Parameter Store<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">Cognito ─ ユーザー認証<span class="tag soon">予定</span></span></li>
             </ol>
           </div>
 
@@ -349,6 +352,7 @@
               <li><span class="pending">RDS / Aurora ─ Multi-AZとリードレプリカ<span class="tag soon">予定</span></span></li>
               <li><span class="pending">SQS / SNS / EventBridge ─ 疎結合<span class="tag soon">予定</span></span></li>
               <li><span class="pending">バックアップと災害復旧（RTO / RPO）<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">移行サービス ─ DMS / DataSync / Snow ファミリー<span class="tag soon">予定</span></span></li>
             </ol>
           </div>
 
@@ -356,10 +360,14 @@
             <div class="d-head"><span>高パフォーマンス設計</span><span class="pct">24%</span></div>
             <ol>
               <li><span class="pending">EC2 ─ インスタンスと配置<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">ECS / EKS / Fargate ─ コンテナ<span class="tag soon">予定</span></span></li>
               <li><span class="pending">S3 ─ ストレージクラスと性能<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">EFS / FSx ─ 共有ファイルストレージ<span class="tag soon">予定</span></span></li>
               <li><span class="pending">DynamoDB ─ キー設計とキャパシティ<span class="tag soon">予定</span></span></li>
               <li><span class="pending">CloudFront / ElastiCache ─ キャッシュ<span class="tag soon">予定</span></span></li>
               <li><span class="pending">Lambda ─ サーバーレスの設計<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">API Gateway / Step Functions ─ サーバーレス連携<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">Athena / Glue ─ S3へのサーバーレス分析<span class="tag soon">予定</span></span></li>
             </ol>
           </div>
 
@@ -370,6 +378,7 @@
               <li><span class="pending">Route 53 ─ DNSとルーティング<span class="tag soon">予定</span></span></li>
               <li><span class="pending">料金モデル ─ RI / Savings Plans / スポット<span class="tag soon">予定</span></span></li>
               <li><span class="pending">CloudWatch / Cost Explorer ─ 監視と可視化<span class="tag soon">予定</span></span></li>
+              <li><span class="pending">CloudFormation / Systems Manager ─ 運用の基礎<span class="tag soon">予定</span></span></li>
             </ol>
           </div>
 
@@ -592,9 +601,9 @@
             <div class="next-chapter">
               <div>
                 <div class="t">NEXT ─ 第2章（予定）</div>
-                <div class="n">KMS ─ 暗号化と鍵の管理</div>
+                <div class="n">AWS Organizations ─ SCPとマルチアカウント</div>
               </div>
-              <p>S3やEBSの「暗号化」は、実は鍵を誰が管理するかの話です。IAMで「誰が鍵を使えるか」を制御する点で、第1章の続きとして自然につながります。</p>
+              <p>IAMは1アカウントの中の話でした。次はアカウントを複数に分けたとき、組織全体にどうガードレールを敷くか。SCPはIAMポリシーの評価の考え方をそのまま組織の層に広げたものです。</p>
             </div>
           </section>
 
